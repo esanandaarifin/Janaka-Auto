@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Janaka Bot</title>
+  <style>
+:root {
+      --bg: #F8FAFC;
+      --card: #fff;
+      --sub: #F1F5F9;
+      --line: #E2E8F0;
+      --ink: #0F172A;
+      --muted: #64748B;
+      --gold: #2563EB;
+      --gold-ink: #fff;
+      --pine: #15803D;
+      --rose: #DC2626;
+      --amber: #D97706;
+      --font: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif
+    }
+* {
+      box-sizing: border-box;
+      margin: 0
+    }
+html,
+    body {
+      height: 100%
+    }
+body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--ink);
+      display: flex;
+      overflow: hidden;
+      opacity: 0;
+      transition: opacity .18s ease-out
+    }
+body.ready {
+      opacity: 1
+    }
+button,
+    input {
+      font: inherit;
+      color: inherit
+    }
+button {
+      border: 0;
+      background: none;
+      cursor: pointer
+    }
+input[type="text"],
+    input[type="password"],
+    input[type="date"],
+    input[type="number"] {
+      width: 100%;
+      height: 38px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+      outline: none
+    }
+input:focus {
+      border-color: var(--gold)
+    }
+:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px
+    }
+aside {
+      width: 211px;
+      flex: none;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 34px 8px 14px;
+      color: #FDEBC8;
+      overflow: hidden;
+      background: linear-gradient(180deg, #8B1226, #3F0813)
+    }
+.brand {
+      padding: 10px 6px 22px
+    }
+.brand b {
+      display: block;
+      font-size: 19px;
+      color: #FCD34D;
+      text-shadow: 0 0 14px rgba(252, 211, 77, .45)
+    }
+.brand small {
+      font-size: 11.5px;
+      opacity: .85
+    }
+nav {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 10px
+    }
+.pill {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #FFD97A, #F5C451);
+      box-shadow: 0 6px 20px rgba(245, 196, 81, .35), inset 0 1px 0 rgba(255, 255, 255, .5);
+      transition: transform .45s cubic-bezier(.3, 1.35, .5, 1)
+    }
+nav button {
+      position: relative;
+      z-index: 1;
+      height: 48px;
+      padding: 0 12px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14.5px;
+      text-align: left;
+      transition: background .25s, color .25s, padding .25s
+    }
+nav button:hover {
+      background: rgba(255, 255, 255, .08);
+      padding-left: 16px
+    }
+nav button.on {
+      color: var(--gold-ink);
+      background: none;
+      padding-left: 12px
+    }
+.banner {
+      position: relative;
+      border: 1px solid #FCD34D;
+      background: rgba(74, 10, 20, .8);
+      border-radius: 14px;
+      padding: 11px 14px;
+      overflow: hidden
+    }
+.banner b {
+      display: block;
+      color: #FCD34D;
+      font-size: 13px
+    }
+.banner span {
+      font-size: 11.5px
+    }
+main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 24px 22px 18px;
+      gap: 10px;
+      overflow: hidden
+    }
+.tab {
+      display: none;
+      flex: 1;
+      min-height: 0;
+      flex-direction: column;
+      gap: 12px
+    }
+.tab.on {
+      display: flex
+    }
+h1 {
+      font-size: 28px;
+      letter-spacing: -.4px
+    }
+.sub {
+      color: var(--muted);
+      font-size: 13.5px
+    }
+.card {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow: auto
+    }
+.empty {
+      margin: auto;
+      text-align: center;
+      padding: 30px
+    }
+.empty svg {
+      width: 48px;
+      height: 48px;
+      fill: none;
+      stroke: var(--gold);
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round
+    }
+.empty h2 {
+      font-size: 18px;
+      margin: 12px 0 6px
+    }
+.empty p {
+      font-size: 13.5px;
+      color: var(--muted)
+    }
+.foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px
+    }
+.status {
+      font-size: 13px;
+      color: var(--muted)
+    }
+.btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13.5px;
+      background: var(--gold);
+      color: var(--gold-ink);
+      transition: opacity .15s, transform .15s
+    }
+.btn:hover {
+      opacity: .92
+    }
+.btn:active {
+      transform: scale(.98)
+    }
+.btn:disabled {
+      opacity: .5;
+      cursor: not-allowed
+    }
+.btn-green {
+      background: var(--pine);
+      color: #fff;
+      height: 46px;
+      padding: 0 24px;
+      font-size: 15px
+    }
+.btn-soft {
+      background: var(--sub);
+      color: var(--ink);
+      border: 1px solid var(--line)
+    }
+.btn-del {
+      background: #FEE2E2;
+      color: var(--rose);
+      height: 30px;
+      padding: 0 10px;
+      font-size: 12px;
+      border-radius: 8px
+    }
+.btn-sm {
+      height: 30px;
+      padding: 0 10px;
+      font-size: 12px;
+      border-radius: 8px
+    }
+.row {
+      display: flex;
+      gap: 12px;
+      align-items: center
+    }
+.grid2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      flex: 1;
+      min-height: 0
+    }
+.list {
+      flex: 1;
+      overflow: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-right: 4px
+    }
+.item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--sub)
+    }
+.item.sel {
+      background: var(--gold);
+      color: var(--gold-ink);
+      border-color: var(--gold)
+    }
+.badge {
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase
+    }
+.b-pending {
+      background: #DBEAFE;
+      color: #1D4ED8
+    }
+.b-gagal {
+      background: #FEE2E2;
+      color: var(--rose)
+    }
+.b-sukses {
+      background: #D1FAE5;
+      color: #065F46
+    }
+.sublist {
+      margin-top: 6px;
+      padding-left: 14px;
+      font-size: 12px;
+      color: var(--muted)
+    }
+.chk-list {
+      flex: 1;
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px;
+      background: var(--sub);
+      display: flex;
+      flex-direction: column;
+      gap: 6px
+    }
+.chk-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 12.5px;
+      cursor: pointer
+    }
+.chk-item input {
+      width: 16px;
+      height: 16px;
+      margin-top: 2px;
+      flex: none
+    }
+.field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px
+    }
+.field label {
+      font-size: 12.5px;
+      font-weight: 700
+    }
+.cal {
+      width: 272px;
+      flex: none;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--sub);
+      user-select: none
+    }
+.cal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px
+    }
+.cal-head b {
+      font-size: 14px
+    }
+.cal-head button {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-size: 18px;
+      line-height: 1
+    }
+.cal-head button:hover {
+      background: var(--line)
+    }
+.cal-dow,
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr)
+    }
+.cal-dow span {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 2px 0
+    }
+.cal-grid {
+      overflow: hidden
+    }
+.cal-grid.go-n {
+      animation: calN .2s ease-out
+    }
+.cal-grid.go-p {
+      animation: calP .2s ease-out
+    }
+@keyframes calN {
+      from {
+        opacity: 0;
+        transform: translateX(14px)
+      }
+    }
+@keyframes calP {
+      from {
+        opacity: 0;
+        transform: translateX(-14px)
+      }
+    }
+.cd {
+      height: 34px;
+      padding: 0;
+      min-width: 0;
+      position: relative;
+      font-size: 12.5px;
+      touch-action: none
+    }
+.cd span {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      margin: 2px auto;
+      border-radius: 50%;
+      transition: background .12s, color .12s
+    }
+.cd:hover span {
+      background: var(--line)
+    }
+.cd.out {
+      opacity: .4
+    }
+.cd.we {
+      color: var(--rose)
+    }
+.cd.today span {
+      box-shadow: inset 0 0 0 1.5px var(--gold)
+    }
+.cd.sel span {
+      background: var(--gold);
+      color: var(--gold-ink);
+      font-weight: 700
+    }
+.cd.sel::before {
+      content: "";
+      position: absolute;
+      top: 2px;
+      bottom: 2px;
+      left: 50%;
+      right: 50%;
+      background: color-mix(in srgb, var(--gold) 30%, transparent)
+    }
+.cd.sel.cl::before {
+      left: 0
+    }
+.cd.sel.cr::before {
+      right: 0
+    }
+.cd.q::after {
+      content: "";
+      position: absolute;
+      z-index: 2;
+      bottom: 3px;
+      left: 50%;
+      width: 4px;
+      height: 4px;
+      margin-left: -2px;
+      border-radius: 50%;
+      background: var(--amber)
+    }
+.cal-quick {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+      flex-wrap: wrap
+    }
+#in-tpl-list {
+      min-height: 110px
+    }
+#toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 60;
+      max-width: 380px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: #1E293B;
+      color: #F8FAFC;
+      font-size: 13.5px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, .25);
+      border: 1px solid #F5C451;
+      display: none
+    }
+.empty .ico {
+      position: relative;
+      display: inline-block;
+      animation: float 3.2s ease-in-out infinite
+    }
+.empty .ico svg {
+      width: 76px;
+      height: 76px;
+      filter: drop-shadow(0 0 14px rgba(252, 211, 77, .45))
+    }
+.empty .sp {
+      position: absolute;
+      color: #FFF3B0;
+      font-size: 15px;
+      text-shadow: 0 0 8px #FCD34D;
+      animation: twk var(--d, 2s) ease-in-out infinite
+    }
+body {
+      font-size: 12px
+    }
+input[type="text"],
+    input[type="password"],
+    input[type="date"],
+    input[type="number"] {
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 8px
+    }
+aside {
+      width: 176px;
+      padding: 28px 6px 10px
+    }
+.brand {
+      padding: 4px 6px 12px
+    }
+.brand b {
+      font-size: 16px
+    }
+.brand small {
+      font-size: 10px
+    }
+nav {
+      gap: 8px
+    }
+.pill {
+      height: 38px;
+      border-radius: 10px
+    }
+nav button {
+      height: 38px;
+      padding: 0 10px;
+      font-size: 12.5px;
+      border-radius: 10px
+    }
+nav button:hover {
+      padding-left: 13px
+    }
+.banner {
+      padding: 7px 10px;
+      border-radius: 11px
+    }
+.banner b {
+      font-size: 11.5px
+    }
+.banner span {
+      font-size: 10px
+    }
+#snow-toggle {
+      font-size: 10px !important;
+      margin-top: 5px !important
+    }
+main {
+      padding: 14px 18px;
+      gap: 8px
+    }
+.tab {
+      gap: 10px
+    }
+h1 {
+      font-size: 21px;
+      letter-spacing: -.3px
+    }
+.sub {
+      font-size: 11.5px
+    }
+.card {
+      border-radius: 12px;
+      padding: 12px;
+      gap: 9px
+    }
+.empty {
+      padding: 20px
+    }
+.empty svg {
+      width: 40px;
+      height: 40px
+    }
+.empty .ico svg {
+      width: 58px;
+      height: 58px
+    }
+.empty h2 {
+      font-size: 15px;
+      margin: 10px 0 4px
+    }
+.empty p {
+      font-size: 11.5px
+    }
+.empty .sp {
+      font-size: 12px
+    }
+.status {
+      font-size: 11.5px
+    }
+.btn {
+      height: 32px;
+      padding: 0 14px;
+      font-size: 12px;
+      border-radius: 8px;
+      gap: 6px
+    }
+.btn-green {
+      height: 38px;
+      padding: 0 20px;
+      font-size: 13px
+    }
+.btn-del {
+      height: 26px;
+      padding: 0 8px;
+      font-size: 11px;
+      border-radius: 7px
+    }
+.btn-sm {
+      height: 26px;
+      padding: 0 8px;
+      font-size: 11px;
+      border-radius: 7px
+    }
+.row {
+      gap: 10px
+    }
+.grid2 {
+      gap: 12px
+    }
+.item {
+      padding: 8px 10px;
+      border-radius: 8px
+    }
+.badge {
+      padding: 2px 7px;
+      font-size: 10px;
+      border-radius: 5px
+    }
+.sublist {
+      font-size: 11px;
+      padding-left: 12px;
+      margin-top: 4px
+    }
+.chk-list {
+      padding: 6px;
+      gap: 5px;
+      border-radius: 8px
+    }
+.chk-item {
+      font-size: 11.5px
+    }
+.chk-item input {
+      width: 14px;
+      height: 14px
+    }
+.field {
+      gap: 4px
+    }
+.field label {
+      font-size: 11.5px
+    }
+.cal {
+      width: 236px;
+      padding: 8px;
+      border-radius: 11px
+    }
+.cal-head {
+      margin-bottom: 4px
+    }
+.cal-head b {
+      font-size: 12.5px
+    }
+.cal-head button {
+      width: 26px;
+      height: 26px;
+      font-size: 16px
+    }
+.cal-dow span {
+      font-size: 10px
+    }
+.cd {
+      height: 29px;
+      font-size: 11.5px
+    }
+.cd span {
+      width: 26px;
+      height: 26px;
+      margin: 1.5px auto
+    }
+.cd.sel::before {
+      top: 1.5px;
+      bottom: 1.5px
+    }
+.cal-quick {
+      gap: 5px;
+      margin-top: 6px
+    }
+#in-tpl-list {
+      min-height: 90px
+    }
+#in-selected {
+      font-size: 11.5px !important
+    }
+#tab-input .sub[style] {
+      font-size: 10.5px !important
+    }
+#tab-input b[style] {
+      font-size: 11.5px !important
+    }
+#toast {
+      right: 16px;
+      bottom: 16px;
+      max-width: 320px;
+      padding: 9px 13px;
+      border-radius: 10px;
+      font-size: 12px
+    }
+.in-lower {
+      flex: none;
+      align-items: stretch;
+      gap: 16px
+    }
+.in-side {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px
+    }
+.sel-box {
+      padding: 7px 10px;
+      border: 1px dashed var(--line);
+      border-radius: 8px;
+      background: var(--sub);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1.35
+    }
+.chips {
+      flex: 1;
+      min-height: 42px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      overflow: auto;
+      align-content: flex-start;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 7px;
+      background: var(--sub)
+    }
+.hint {
+      font-size: 10.5px;
+      line-height: 1.4
+    }
+.in-side .btn {
+      width: 100%
+    }
+.in-side b {
+      font-size: 11.5px
+    }
+.cal-quick {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px
+    }
+.cal-quick .btn {
+      padding: 0 2px;
+      font-size: 11px
+    }
+@media (prefers-reduced-motion:reduce) {
+      * {
+        animation: none !important;
+        transition: none !important
+      }
+    }
+:root{--bg:#FFF4E8;--card:#FFFFFF;--sub:#FFF0DF;--line:#F3C99B;--ink:#2A1606;--muted:#8A5A36;
+--gold:#FF6A00;--gold-ink:#2A1606;--pine:#2A1606;--amber:#C2560A}
+body{background:var(--bg)}
+aside{background:#FF6A00;color:var(--ink);border-right:3px solid var(--ink);padding-top:16px}
+.brand b{color:var(--ink);text-shadow:none;font-family:"Segoe UI Black","Segoe UI",sans-serif}
+.pill{background:var(--bg);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+nav button:hover{background:rgba(255,255,255,.3)}
+nav button.on{background:none}
+.banner{margin-top:auto;background:var(--bg);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.banner b{color:var(--ink)}
+#snow-toggle{color:#A34300;font-weight:700}
+main{padding:14px 18px 16px}
+h1{font:900 26px "Segoe UI Black","Segoe UI",sans-serif;letter-spacing:-.8px}
+.card{border:2px solid var(--ink);box-shadow:5px 5px 0 #FFB066;margin:0 5px 5px 0}
+.btn{border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:none}
+.btn-soft{background:#fff;border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink)}
+.btn-green{color:#FFB066}
+.btn-del{border:1px solid currentColor}
+#toast{background:var(--ink);border:2px solid #FF6A00}
+.bit{position:fixed;width:9px;height:9px;pointer-events:none;z-index:50}
+
+</style>
+<style>
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+:root{color-scheme:dark;--bg:#120500;--card:#1d0a02;--sub:rgba(255,140,30,.1);--line:rgba(255,150,40,.35);--ink:#FFF3E6;--muted:#FFB985;--gold:#FF7A00;--gold-ink:#1a0700;--amber:#FFC247}
+main{position:relative;background:radial-gradient(70% 55% at 50% 108%,rgba(255,94,0,.6),transparent),radial-gradient(45% 45% at 100% 0,rgba(255,170,0,.28),transparent),#120500}
+aside{background:linear-gradient(170deg,#FFB000,#FF6A00,#C81E00,#FF6A00,#FFB000);background-size:100% 400%;animation:lava 9s linear infinite;color:#fff;border-right:0;box-shadow:8px 0 40px rgba(255,100,0,.55);z-index:2}
+@keyframes lava{to{background-position:0 133.33%}}
+.brand b{color:#fff;font-size:20px;animation:neon 2s ease-in-out infinite alternate}
+@keyframes neon{from{text-shadow:0 0 6px #fff3}to{text-shadow:0 0 8px #fff,0 0 22px #FFE08A,0 0 40px #FF3D00}}
+nav button{text-shadow:0 1px 3px #0006}
+nav button.on{color:#FFD08A}
+.pill{background:#1a0700;border:1px solid #FFD08A;box-shadow:0 0 22px #FFB000,inset 0 0 14px rgba(255,122,0,.6)}
+.banner{background:rgba(26,7,0,.85);border:1px solid #FFB000;box-shadow:0 0 24px rgba(255,176,0,.6)}
+.banner b{color:#FFD08A}
+#snow-toggle{color:#FFC247!important}
+h1{font-size:34px;width:max-content;background:linear-gradient(90deg,#fff,#FFD36B,#FF6A00,#FF2D00,#FFD36B,#fff);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sweep 4s linear infinite;filter:drop-shadow(0 0 14px rgba(255,106,0,.8))}
+@keyframes sweep{to{background-position:-250% 0}}
+.card{border:2px solid transparent;margin:0;background:linear-gradient(160deg,rgba(45,15,2,.93),rgba(20,6,0,.93)) padding-box,conic-gradient(from var(--a),#5a1b00,#FF6A00,#FFE08A,#FF2D00,#5a1b00,#FF6A00,#FFE08A,#FF2D00,#5a1b00) border-box;box-shadow:0 0 34px rgba(255,106,0,.45);animation:spin 5s linear infinite}
+@keyframes spin{to{--a:360deg}}
+input[type=text],input[type=password],input[type=number]{background:rgba(255,255,255,.07)}
+input:focus{box-shadow:0 0 0 3px rgba(255,122,0,.3),0 0 18px #FF7A00}
+.item{transition:transform .2s,box-shadow .2s}
+.item:hover{transform:translateX(5px);box-shadow:0 0 18px rgba(255,122,0,.6)}
+.btn{position:relative;overflow:hidden;border:0;background:linear-gradient(135deg,#FFC247,#FF6A00,#E62E00);color:#fff;box-shadow:0 4px 20px rgba(255,90,0,.55);text-shadow:0 1px 2px #0007}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#fff9 50%,transparent 65%);transform:translateX(-120%);animation:shine 2.8s infinite}
+@keyframes shine{60%,100%{transform:translateX(120%)}}
+.btn:hover{filter:brightness(1.2);box-shadow:0 0 34px #FF7A00}
+.btn-soft{background:var(--sub);border:1px solid var(--line);box-shadow:none}
+.btn-soft::after{display:none}
+.btn-green{color:#fff;height:46px;font-size:15px;animation:beat 1.6s infinite}
+.btn-green:disabled{animation:none}
+@keyframes beat{0%{box-shadow:0 0 0 0 rgba(255,140,0,.9),0 0 26px #FF5A00}80%,100%{box-shadow:0 0 0 18px transparent,0 0 26px #FF5A00}}
+.empty{position:relative;isolation:isolate}
+.empty::before,.empty::after{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:330px;height:330px;margin:-165px;border-radius:50%;background:repeating-conic-gradient(rgba(255,150,0,.42) 0 7deg,transparent 7deg 20deg);-webkit-mask:radial-gradient(closest-side,transparent 45%,#000 55%,transparent);animation:turn 18s linear infinite}
+.empty::after{width:460px;height:460px;margin:-230px;animation:turn 30s linear infinite reverse;opacity:.55}
+@keyframes turn{to{transform:rotate(360deg)}}
+.empty svg{width:76px;height:76px;stroke:#FFD36B;filter:drop-shadow(0 0 14px #FF6A00);animation:float 2.4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px) scale(1.08)}}
+.empty h2{font-size:22px;text-shadow:0 0 18px #FF6A00}
+.tab.on{animation:zoom .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes zoom{from{opacity:0;transform:scale(.94) translateY(16px)}}
+#fw{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
+#intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;pointer-events:none;font:900 9vw "Segoe UI Black","Segoe UI",sans-serif;color:#fff;text-shadow:0 0 30px #FFE08A,0 0 80px #FF3D00;background:radial-gradient(circle,#FF7A00,#3a0d00 60%,#120500)}
+body.ready #intro{animation:intro 1.7s .1s forwards}
+@keyframes intro{0%{letter-spacing:-.08em}60%{opacity:1;letter-spacing:.02em}100%{opacity:0;transform:scale(1.5);visibility:hidden}}
+body.nofx *,body.nofx *::before,body.nofx *::after{animation:none!important}
+body.nofx #fw,body.nofx #intro{display:none}
+</style>
+</head>
+
+<body>
+  
+
+  <aside>
+    
+    <div class="brand"><b>Janaka Bot</b><small id="ver-label">Version 1.4.5</small></div>
+    <nav id="nav">
+      <div class="pill" id="pill"></div>
+      <button class="on" data-tab="tab-dash">Dashboard</button>
+      <button data-tab="tab-input">Input Harian</button>
+      <button data-tab="tab-tpl">Manajemen Kegiatan</button>
+      <button data-tab="tab-sett">Pengaturan</button>
+    </nav>
+
+    <div class="banner">
+      <b>Selamat Tahun Baru 2027</b>
+      <span id="count" style="transition:opacity .35s ease"></span>
+      <button id="snow-toggle" type="button"
+        style="display:block;margin-top:8px;font-size:11px;color:#A34300;font-weight:700">✦ Efek: On</button>
+    </div>
+  </aside>
+
+  <main>
+    <!-- TAB 1: DASHBOARD -->
+    <section id="tab-dash" class="tab on">
+      <div>
+        <h1>Dashboard Kinerja</h1>
+        <p class="sub">Pantau antrean input aktivitas harian dan jalankan otomatisasi secara instan.</p>
+      </div>
+      <div class="card" id="dash-list"></div>
+      <div class="foot">
+        <span class="status" id="dash-status"></span>
+        <button class="btn btn-green" id="go">▶ Jalankan Auto Input</button>
+      </div>
+    </section>
+
+    <!-- TAB 2: INPUT HARIAN -->
+    <section id="tab-input" class="tab">
+      <div>
+        <h1>Input Harian</h1>
+        <p class="sub">Pilih template kegiatan, tanggal, dan topik untuk dimasukkan ke antrean.</p>
+      </div>
+      <div class="card">
+        <div class="row">
+          <input type="text" id="in-search" placeholder="Ketik nama template kegiatan...">
+        </div>
+        <div class="list" id="in-tpl-list"></div>
+        <div class="row in-lower">
+          <div class="cal" id="cal">
+            <div class="cal-head">
+              <button type="button" id="cal-prev" aria-label="Bulan sebelumnya">‹</button>
+              <b id="cal-title"></b>
+              <button type="button" id="cal-next" aria-label="Bulan berikutnya">›</button>
+            </div>
+            <div class="cal-dow">
+              <span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span>
+            </div>
+            <div class="cal-grid" id="cal-grid" role="grid" aria-label="Pilih tanggal"></div>
+            <div class="cal-quick">
+              <button type="button" class="btn btn-soft btn-sm" data-q="today">Hari ini</button>
+              <button type="button" class="btn btn-soft btn-sm" data-q="week">Minggu</button>
+              <button type="button" class="btn btn-soft btn-sm" data-q="month">Bulan</button>
+              <button type="button" class="btn btn-soft btn-sm" data-q="clear">Reset</button>
+            </div>
+          </div>
+          <div class="in-side">
+            <div id="in-selected" class="sel-box">Template Terpilih: (Belum Ada)</div>
+            <div class="field"><label>Topik</label><input type="text" id="in-topic"
+                placeholder="Contoh: Rapat Evaluasi Mingguan"></div>
+            <label class="chk-item" style="align-items:center"><input type="checkbox" id="cal-skipwe" checked> Lewati
+              Sabtu &amp; Minggu saat memilih rentang</label>
+            <div class="row" style="justify-content:space-between"><b>Tanggal terpilih</b><span class="sub"
+                id="in-count"></span></div>
+            <div id="in-dates-chips" class="chips"></div>
+            <div class="sub hint">Klik atau seret untuk memilih rentang · Shift+klik menyambung dari klik terakhir ·
+              titik oranye = sudah ada di antrean</div>
+            <button class="btn" id="in-save">➕ Simpan ke Antrean</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: MANAJEMEN KEGIATAN -->
+    <section id="tab-tpl" class="tab">
+      <div>
+        <h1>Manajemen Kegiatan</h1>
+        <p class="sub">Kelola template kegiatan utama, durasi jam, dan daftar sub-aktivitas.</p>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <div class="row" style="justify-content:space-between">
+            <b>Daftar Template</b>
+            <button class="btn btn-soft btn-sm" id="tpl-dl">⬇ Download Default</button>
+          </div>
+          <div class="list" id="tpl-list"></div>
+        </div>
+        <div class="card">
+          <b id="tpl-form-title">Form Template Kegiatan</b>
+          <div class="field"><label>Kegiatan Utama</label><input type="text" id="tpl-keg"></div>
+          <div class="field"><label>Jumlah Jam</label><input type="number" step="0.5" id="tpl-jam"></div>
+          <div class="field"><label>Cari Sub-Aktivitas</label><input type="text" id="tpl-act-search"
+              placeholder="Cari sub-aktivitas..."></div>
+          <div class="chk-list" id="tpl-acts"></div>
+          <div class="foot">
+            <button class="btn btn-soft" id="tpl-cancel" style="display:none">Batal</button>
+            <button class="btn" id="tpl-save">Simpan Template</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: PENGATURAN -->
+    <section id="tab-sett" class="tab">
+      <div>
+        <h1>Pengaturan & Kredensial</h1>
+        <p class="sub">Atur akun e-Kinerja dan verifikasi status lisensi.</p>
+      </div>
+      <div class="card" style="flex:none">
+        <div class="field"><label>URL Bukti Dukung</label><input type="text" id="set-url"
+            placeholder="https://drive.google.com/..."></div>
+        <div class="field"><label>Username (NIP)</label><input type="text" id="set-user"
+            placeholder="Nomor Induk Pegawai"></div>
+        <div class="field"><label>Password</label><input type="password" id="set-pass" placeholder="Kata sandi akun">
+        </div>
+        <div class="foot"><span></span><button class="btn" id="set-save">Simpan Pengaturan</button></div>
+      </div>
+      <div class="card" style="flex:none">
+        <div class="row" style="justify-content:space-between">
+          <div><b>Status Lisensi:</b> <span id="lic-status" style="margin-left:8px;color:var(--muted)">Belum
+              diverifikasi</span></div>
+          <button class="btn btn-soft" id="lic-check">🔍 Verifikasi Status Lisensi</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast"></div>
+
+  <script>
+    const $ = s => document.querySelector(s);
+    let STATE = { queue: [], templates: [], activities: [], settings: {} };
+    let SELECTED_TPL_ID = null;
+    let SELECTED_DATES = new Set();
+    let EDIT_TPL_ID = null;
+    let CHECKED_ACTS = new Set();
+
+    const DAYS_SHORT = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
+    function labelTanggal(iso) {
+      const d = new Date(iso + "T00:00:00");
+      return isNaN(d) ? iso : `${DAYS_SHORT[d.getDay()]}, ${iso}`;
+    }
+
+    function toast(msg) {
+      const el = $("#toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { el.style.display = "none"; }, 4500);
+    }
+
+    /* Navigasi Tab */
+    const btns = [...document.querySelectorAll("#nav button")];
+    const tabs = [...document.querySelectorAll(".tab")];
+    const move = i => $("#pill").style.transform = `translateY(${i * 46}px)`;
+    btns.forEach((b, i) => b.onclick = async () => {
+      btns.forEach(x => x.classList.remove("on"));
+      tabs.forEach(t => t.classList.remove("on"));
+      b.classList.add("on");
+      document.getElementById(b.dataset.tab).classList.add("on");
+      move(i);
+      if (b.dataset.tab === "tab-dash" && window.pywebview) {
+        STATE.queue = await pywebview.api.get_pending_logs();
+        renderDash();
+      }
+    });
+    move(0);
+
+    function emptyIcon() {
+      return `<svg viewBox="0 0 24 24"><path d="M4 13l2-8h12l2 8v6H4z"/><path d="M4 13h5l1 2h4l1-2h5"/></svg>`;
+    }
+
+    /* Render Dashboard */
+    function renderDash() {
+      calPaint();
+      const box = $("#dash-list");
+      if (!STATE.queue.length) {
+        box.innerHTML = `<div class="empty">${emptyIcon()}<h2>Belum Ada Antrean Kinerja</h2><p>Tambahkan kegiatan baru melalui tab ‘Input Harian’ untuk memulai otomatisasi.</p></div>`;
+        return;
+      }
+      box.innerHTML = `<div class="list">${STATE.queue.map(l => {
+        const cls = l.status.toLowerCase().includes("gagal") ? "b-gagal" : l.status.toLowerCase().includes("pending") ? "b-pending" : "b-sukses";
+        const subs = (l.sub_activities || []).map(a => `<div>▸ ${a}</div>`).join("");
+        return `<div class="item" style="flex-direction:column;align-items:stretch">
+      <div class="row" style="justify-content:space-between">
+        <div><b>${l.template_name}</b> <span style="color:var(--amber);font-weight:700;margin-left:8px">${l.duration_hours} Jam</span><div style="font-size:11px;color:var(--muted)">${labelTanggal(l.log_date)} • ${l.variant_topic}</div></div>
+        <div class="row"><span class="badge ${cls}">${l.status}</span><button class="btn-del" onclick="delLog(${l.log_id})">Hapus</button></div>
+      </div>
+      <div class="sublist">${subs}</div>
+    </div>`;
+      }).join("")}</div>`;
+    }
+    window.delLog = async (id) => {
+      STATE.queue = await pywebview.api.delete_log(id);
+      renderDash();
+    };
+
+    /* Render Input Harian */
+    function renderInputTemplates(filter = "") {
+      const q = filter.toLowerCase();
+      const list = STATE.templates.filter(t => t.template_name.toLowerCase().includes(q));
+      $("#in-tpl-list").innerHTML = list.length ? list.map(t =>
+        `<button class="item ${t.id === SELECTED_TPL_ID ? "sel" : ""}" onclick="pickInputTpl(${t.id}, '${t.template_name.replace(/'/g, "\\'")}')">
+      <span>📌 ${t.template_name}</span><b>${t.duration_hours} Jam</b>
+    </button>`
+      ).join("") : `<div style="padding:14px;color:var(--muted)">Tidak ada template yang cocok.</div>`;
+    }
+    window.pickInputTpl = (id, name) => {
+      SELECTED_TPL_ID = id;
+      $("#in-selected").textContent = "Template Terpilih: " + name;
+      renderInputTemplates($("#in-search").value);
+    };
+    const pad = n => String(n).padStart(2, "0");
+    const isoOf = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    const fromIso = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+    const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+    const isWE = d => d.getDay() === 0 || d.getDay() === 6;
+    const MONTHS = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+    let CAL = { y: new Date().getFullYear(), m: new Date().getMonth() }, DRAG = null, LAST = null;
+    const skipWE = () => $("#cal-skipwe").checked;
+
+    function renderDateChips() {
+      const sorted = [...SELECTED_DATES].sort();
+      $("#in-count").textContent = sorted.length ? `${sorted.length} hari dipilih` : "";
+      $("#in-dates-chips").innerHTML = sorted.length
+        ? sorted.map(d => { const o = fromIso(d); return `<span class="badge b-pending" style="display:inline-flex;align-items:center;gap:6px;text-transform:none">${DAYS_SHORT[o.getDay()]}, ${o.getDate()}/${o.getMonth() + 1} <button type="button" onclick="removeDate('${d}')" style="font-weight:700" aria-label="Hapus ${d}">×</button></span>`; }).join("")
+        : `<span style="font-size:12px;color:var(--muted)">Belum ada tanggal dipilih</span>`;
+      calPaint();
+    }
+    window.removeDate = d => { SELECTED_DATES.delete(d); renderDateChips(); };
+
+    function calBuild(dir) {
+      const first = new Date(CAL.y, CAL.m, 1);
+      const start = addDays(first, -((first.getDay() + 6) % 7));
+      let h = "";
+      for (let i = 0; i < 42; i++) {
+        const d = addDays(start, i);
+        const tab = d.getDate() === 1 && d.getMonth() === CAL.m ? 0 : -1;
+        h += `<button type="button" class="cd" role="gridcell" data-d="${isoOf(d)}" tabindex="${tab}"><span>${d.getDate()}</span></button>`;
+      }
+      const g = $("#cal-grid");
+      g.innerHTML = h;
+      $("#cal-title").textContent = `${MONTHS[CAL.m]} ${CAL.y}`;
+      if (dir) { g.classList.remove("go-n", "go-p"); void g.offsetWidth; g.classList.add(dir > 0 ? "go-n" : "go-p"); }
+      calPaint();
+    }
+    function calPaint() {
+      const cells = [...document.querySelectorAll("#cal-grid .cd")];
+      if (!cells.length) return;
+      const today = isoOf(new Date()), queued = new Set((STATE.queue || []).map(l => l.log_date));
+      cells.forEach((el, i) => {
+        const iso = el.dataset.d, d = fromIso(iso), sel = SELECTED_DATES.has(iso), col = i % 7;
+        el.classList.toggle("out", d.getMonth() !== CAL.m);
+        el.classList.toggle("we", isWE(d));
+        el.classList.toggle("today", iso === today);
+        el.classList.toggle("q", queued.has(iso));
+        el.classList.toggle("sel", sel);
+        el.classList.toggle("cl", sel && col > 0 && SELECTED_DATES.has(cells[i - 1].dataset.d));
+        el.classList.toggle("cr", sel && col < 6 && SELECTED_DATES.has(cells[i + 1].dataset.d));
+        el.setAttribute("aria-selected", sel);
+      });
+    }
+    function calMove(n) { const d = new Date(CAL.y, CAL.m + n, 1); CAL = { y: d.getFullYear(), m: d.getMonth() }; calBuild(n); }
+    function calRange(a, b) {
+      let s = fromIso(a), e = fromIso(b); if (s > e) [s, e] = [e, s];
+      const out = []; for (let d = s; d <= e; d = addDays(d, 1)) out.push(d); return out;
+    }
+    function calDragTo(iso) {
+      DRAG.last = iso;
+      const set = new Set(DRAG.base), days = calRange(DRAG.anchor, iso);
+      days.forEach(d => {
+        const k = isoOf(d);
+        if (days.length > 1 && k !== DRAG.anchor && skipWE() && isWE(d)) return;
+        DRAG.mode === "add" ? set.add(k) : set.delete(k);
+      });
+      SELECTED_DATES = set; calPaint();
+    }
+    const calGrid = $("#cal-grid");
+    calGrid.addEventListener("pointerdown", e => {
+      const c = e.target.closest(".cd"); if (!c || e.button !== 0) return;
+      const iso = c.dataset.d;
+      if (e.shiftKey && LAST) {
+        DRAG = { base: new Set(SELECTED_DATES), anchor: LAST, mode: "add" };
+        calDragTo(iso); DRAG = null; renderDateChips(); return;
+      }
+      DRAG = { base: new Set(SELECTED_DATES), anchor: iso, mode: SELECTED_DATES.has(iso) ? "remove" : "add" };
+      calDragTo(iso);
+    });
+    calGrid.addEventListener("pointerover", e => {
+      if (!DRAG) return;
+      const c = e.target.closest(".cd");
+      if (c && c.dataset.d !== DRAG.last) calDragTo(c.dataset.d);
+    });
+    addEventListener("pointerup", () => { if (!DRAG) return; LAST = DRAG.anchor; DRAG = null; renderDateChips(); });
+    calGrid.addEventListener("keydown", e => {
+      const c = e.target.closest(".cd"); if (!c) return;
+      const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key];
+      if (step) {
+        e.preventDefault();
+        const nd = addDays(fromIso(c.dataset.d), step);
+        if (nd.getMonth() !== CAL.m || nd.getFullYear() !== CAL.y) { CAL = { y: nd.getFullYear(), m: nd.getMonth() }; calBuild(step > 0 ? 1 : -1); }
+        const t = calGrid.querySelector(`[data-d="${isoOf(nd)}"]`); if (t) t.focus();
+      } else if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        const iso = c.dataset.d;
+        SELECTED_DATES.has(iso) ? SELECTED_DATES.delete(iso) : SELECTED_DATES.add(iso);
+        LAST = iso; renderDateChips();
+      }
+    });
+    $("#cal-prev").onclick = () => calMove(-1);
+    $("#cal-next").onclick = () => calMove(1);
+    document.querySelector(".cal-quick").addEventListener("click", e => {
+      const q = e.target.dataset.q; if (!q) return;
+      const now = new Date(), add = d => { if (!(skipWE() && isWE(d))) SELECTED_DATES.add(isoOf(d)); };
+      if (q === "clear") SELECTED_DATES.clear();
+      else if (q === "today") { SELECTED_DATES.add(isoOf(now)); CAL = { y: now.getFullYear(), m: now.getMonth() }; calBuild(); }
+      else if (q === "week") { const mon = addDays(now, -((now.getDay() + 6) % 7)); for (let i = 0; i < 7; i++) add(addDays(mon, i)); }
+      else if (q === "month") { const n = new Date(CAL.y, CAL.m + 1, 0).getDate(); for (let i = 1; i <= n; i++) add(new Date(CAL.y, CAL.m, i)); }
+      renderDateChips();
+    });
+    $("#in-search").addEventListener("input", e => renderInputTemplates(e.target.value));
+    $("#in-save").addEventListener("click", async () => {
+      const dates = [...SELECTED_DATES].sort();
+      const res = await pywebview.api.add_daily_log(SELECTED_TPL_ID, dates, $("#in-topic").value);
+      toast(res.message);
+      if (res.ok) {
+        $("#in-topic").value = "";
+        SELECTED_TPL_ID = null;
+        SELECTED_DATES.clear();
+        renderDateChips();
+        $("#in-selected").textContent = "Template Terpilih: (Belum Ada)";
+        renderInputTemplates($("#in-search").value);
+        STATE.queue = await pywebview.api.get_pending_logs();
+        renderDash();
+      }
+    });
+
+    /* Render Manajemen Kegiatan */
+    function renderTplList() {
+      $("#tpl-list").innerHTML = STATE.templates.length ? STATE.templates.map(t =>
+        `<div class="item">
+      <div><b>${t.template_name}</b> <span style="color:var(--amber);font-size:11px;font-weight:700;margin-left:6px">${t.duration_hours} Jam</span></div>
+      <div class="row" style="gap:4px">
+        <button class="btn btn-soft btn-sm" onclick="moveTpl(${t.id}, 'up')">▲</button>
+        <button class="btn btn-soft btn-sm" onclick="moveTpl(${t.id}, 'down')">▼</button>
+        <button class="btn btn-soft btn-sm" onclick="editTpl(${t.id})">Edit</button>
+        <button class="btn-del" onclick="delTpl(${t.id})">Hapus</button>
+      </div>
+    </div>`
+      ).join("") : `<div style="padding:14px;color:var(--muted)">Belum ada template tersimpan.</div>`;
+    }
+    function renderActChecks(filter = "") {
+      const q = filter.toLowerCase();
+      const ordered = [...STATE.activities].sort((a, b) => (CHECKED_ACTS.has(b) ? 1 : 0) - (CHECKED_ACTS.has(a) ? 1 : 0));
+      $("#tpl-acts").innerHTML = ordered.filter(a => a.toLowerCase().includes(q)).map(a =>
+        `<label class="chk-item"><input type="checkbox" ${CHECKED_ACTS.has(a) ? "checked" : ""} onchange="toggleAct(this, '${a.replace(/'/g, "\\'")}')"><span>${a}</span></label>`
+      ).join("");
+    }
+    window.toggleAct = (el, act) => { if (el.checked) CHECKED_ACTS.add(act); else CHECKED_ACTS.delete(act); };
+    window.editTpl = (id) => {
+      const t = STATE.templates.find(x => x.id === id);
+      if (!t) return;
+      EDIT_TPL_ID = id;
+      $("#tpl-keg").value = t.main_activity;
+      $("#tpl-jam").value = t.duration_hours;
+      CHECKED_ACTS = new Set(t.sub_activities || []);
+      $("#tpl-save").textContent = "Update Template";
+      $("#tpl-cancel").style.display = "inline-flex";
+      renderActChecks($("#tpl-act-search").value);
+    };
+    window.delTpl = async (id) => {
+      STATE.templates = await pywebview.api.delete_template(id);
+      renderTplList(); renderInputTemplates($("#in-search").value);
+      toast("Template berhasil dihapus.");
+    };
+    window.moveTpl = async (id, dir) => {
+      STATE.templates = dir === "up" ? await pywebview.api.move_template_up(id) : await pywebview.api.move_template_down(id);
+      renderTplList();
+    };
+    $("#tpl-act-search").addEventListener("input", e => renderActChecks(e.target.value));
+    $("#tpl-cancel").addEventListener("click", () => {
+      EDIT_TPL_ID = null; $("#tpl-keg").value = ""; $("#tpl-jam").value = ""; CHECKED_ACTS.clear();
+      $("#tpl-save").textContent = "Simpan Template"; $("#tpl-cancel").style.display = "none";
+      renderActChecks($("#tpl-act-search").value);
+    });
+    $("#tpl-save").addEventListener("click", async () => {
+      const res = await pywebview.api.save_template(EDIT_TPL_ID, $("#tpl-keg").value, $("#tpl-jam").value, [...CHECKED_ACTS]);
+      if (!res.ok) { toast(res.message); return; }
+      STATE.templates = res.templates;
+      $("#tpl-cancel").click();
+      renderTplList(); renderInputTemplates($("#in-search").value);
+      toast("Template berhasil disimpan.");
+    });
+    $("#tpl-dl").addEventListener("click", async () => {
+      toast("Mengunduh template default...");
+      const res = await pywebview.api.download_default_templates();
+      if (!res.ok) { toast(res.message); return; }
+      STATE.templates = res.templates;
+      renderTplList(); renderInputTemplates($("#in-search").value);
+      toast("Template default berhasil diterapkan.");
+    });
+
+    /* Pengaturan */
+    $("#set-save").addEventListener("click", async () => {
+      const res = await pywebview.api.save_settings($("#set-user").value, $("#set-pass").value, $("#set-url").value);
+      toast(res.message);
+    });
+    $("#lic-check").addEventListener("click", async () => {
+      $("#lic-status").textContent = "Memverifikasi lisensi...";
+      const res = await pywebview.api.check_license($("#set-user").value);
+      $("#lic-status").textContent = res.valid ? `✓ Aktif s.d ${res.aktif_sampai || "Selamanya"} (${res.nama})` : `✕ ${res.pesan}`;
+    });
+
+    /* Jembatan pywebview */
+    window.addEventListener("pywebviewready", async () => {
+      STATE = await pywebview.api.get_state();
+      $("#ver-label").textContent = "Version " + STATE.version;
+      $("#count").textContent = STATE.banner && !/natal/i.test(STATE.banner) ? STATE.banner : "Selamat bekerja!";
+      const now = new Date(); CAL = { y: now.getFullYear(), m: now.getMonth() };
+      SELECTED_DATES.add(isoOf(now)); calBuild();
+      renderDateChips();
+      $("#set-url").value = STATE.settings.website_url || "";
+      $("#set-user").value = STATE.settings.username || "";
+      $("#set-pass").value = STATE.settings.password || "";
+      renderDash();
+      renderInputTemplates();
+      renderTplList();
+      renderActChecks();
+      document.body.classList.add("ready");
+    });
+
+    $("#go").addEventListener("click", async () => {
+      const res = await pywebview.api.start();
+      if (!res.ok) { toast(res.message); return; }
+      $("#go").disabled = true;
+      $("#dash-status").textContent = res.message;
+    });
+    window.onLog = (msg) => { $("#dash-status").textContent = msg; };
+    window.onDone = async () => {
+      $("#go").disabled = false;
+      $("#dash-status").textContent = "Otomasi selesai.";
+      if (window._burstConfetti) window._burstConfetti();
+      STATE.queue = await pywebview.api.get_pending_logs();
+      renderDash();
+    };
+    window.onUpdateDownloading = (msg) => toast(msg);
+    window.onLicense = (res) => {
+      if (!res) return;
+      $("#lic-status").textContent = res.valid
+        ? `✓ Aktif s.d ${res.aktif_sampai || "Selamanya"} (${res.nama})`
+        : `✕ ${res.pesan}`;
+      if (!res.valid) toast(res.pesan);
+    };
+    window.onUpdate = (info) => {
+      const ver = info && info.version ? `v${info.version} ` : "";
+      toast(`Update ${ver}sudah diunduh. Akan diterapkan saat aplikasi dibuka kembali.`);
+    };
+
+    /* Percikan oranye saat otomasi selesai */
+    let fxOn = localStorage.getItem("janaka_snow") !== "off";
+    const fxBtn = $("#snow-toggle"), syncFx = () => fxBtn.textContent = fxOn ? "✦ Efek: On" : "✦ Efek: Off";
+    fxBtn.onclick = () => { fxOn = !fxOn; localStorage.setItem("janaka_snow", fxOn ? "on" : "off"); syncFx(); };
+    syncFx();
+    window._burstConfetti = () => {
+      if (!fxOn || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      for (let i = 0; i < 60; i++) {
+        const e = document.createElement("i"); e.className = "bit";
+        e.style.cssText = `left:${Math.random() * 100}vw;top:-12px;background:${["#FF6A00", "#FFB066", "#2A1606"][i % 3]}`;
+        document.body.appendChild(e);
+        e.animate([{ transform: "none" }, { transform: `translateY(105vh) rotate(${Math.random() * 720}deg)` }],
+          { duration: 1400 + Math.random() * 1200, easing: "ease-in" }).onfinish = () => e.remove();
+      }
+    };
+  </script>
+<canvas id="fw"></canvas><div id="intro">JANAKA BOT</div>
+<script>
+(() => {
+  const c = $("#fw"), x = c.getContext("2d"), P = [];
+  let W, H, last = 0, next = 2, mx = 0;
+  const size = () => { W = c.width = innerWidth; H = c.height = innerHeight; };
+  size(); addEventListener("resize", size);
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const on = () => fxOn && !still && !document.hidden;
+  const sync = () => document.body.classList.toggle("nofx", !fxOn);
+  sync(); $("#snow-toggle").addEventListener("click", sync);
+  const add = (X, Y, vx, vy, life, r, hue, g) => P.length < 900 && P.push({ X, Y, vx, vy, life, r, hue, g });
+  const boom = (X, Y, n = 90) => {
+    const hue = 8 + Math.random() * 38;
+    for (let i = 0; i < n; i++) { const a = Math.random() * 6.283, v = 60 + Math.random() * 300;
+      add(X, Y, Math.cos(a) * v, Math.sin(a) * v, .8 + Math.random() * .8, 2.6, hue + Math.random() * 14, 130); }
+  };
+  addEventListener("pointerdown", e => { if (on()) boom(e.clientX, e.clientY, 34); });
+  addEventListener("pointermove", e => { if (on() && Math.abs(e.clientX - mx) > 6) { mx = e.clientX;
+    add(e.clientX, e.clientY, Math.random() * 40 - 20, Math.random() * 40, .6, 2.4, 38, 60); } });
+  const old = window._burstConfetti;
+  window._burstConfetti = () => { old(); if (on()) for (let i = 0; i < 7; i++) setTimeout(() => boom(W * (.2 + Math.random() * .7), H * (.15 + Math.random() * .45), 120), i * 260); };
+  (function loop(t) {
+    requestAnimationFrame(loop);
+    const dt = Math.min((t - last) / 1000 || 0, .05); last = t;
+    x.clearRect(0, 0, W, H);
+    if (!on()) { P.length = 0; return; }
+    if (Math.random() < dt * 40) add(Math.random() * W, H + 5, Math.random() * 30 - 15, -50 - Math.random() * 110, 3 + Math.random() * 4, 1 + Math.random() * 2.2, 18 + Math.random() * 28, -4);
+    if ((next -= dt) < 0) { next = 2.5 + Math.random() * 2.5; boom(W * (.25 + Math.random() * .7), H * (.12 + Math.random() * .35)); }
+    x.globalCompositeOperation = "lighter";
+    for (let i = P.length - 1; i >= 0; i--) {
+      const p = P[i]; p.life -= dt;
+      if (p.life <= 0) { P.splice(i, 1); continue; }
+      p.vx *= 1 - dt; p.vy += p.g * dt; p.X += p.vx * dt; p.Y += p.vy * dt;
+      x.globalAlpha = Math.min(1, p.life);
+      x.fillStyle = `hsl(${p.hue} 100% 60%)`;
+      x.beginPath(); x.arc(p.X, p.Y, p.r, 0, 6.283); x.fill();
+      x.globalAlpha *= .18; x.beginPath(); x.arc(p.X, p.Y, p.r * 3.5, 0, 6.283); x.fill();
+    }
+    x.globalAlpha = 1; x.globalCompositeOperation = "source-over";
+  })(0);
+})();
+</script>
+</body>
+
+</html>
