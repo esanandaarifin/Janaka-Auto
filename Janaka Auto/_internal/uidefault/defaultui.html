@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Janaka Auto</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/night.css">
+<link rel="stylesheet" href="css/keraton.css" id="tema-keraton">
+</head>
+
+<body>
+  <div class="candy"></div>
+
+  <aside>
+    <div class="garland" id="garland"></div>
+    <div class="brand"><b>Janaka Auto</b><small id="ver-label">Version 1.4.5</small></div>
+    <nav id="nav">
+      <div class="pill" id="pill"></div>
+      <button class="on" data-tab="tab-dash">Dashboard</button>
+      <button data-tab="tab-input">Input Harian</button>
+      <button data-tab="tab-tpl">Manajemen Kegiatan</button>
+      <button data-tab="tab-sett">Pengaturan</button>
+    </nav>
+<svg class="gunungan" viewBox="0 0 120 168" fill="none" stroke="#F0C46C" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+<path d="M60 3C68 32 112 62 112 104c0 22-14 32-24 36H32C18 136 8 126 8 104 8 62 52 32 60 3Z" fill="#F0C46C14" stroke-width="2.4"/>
+<path d="M60 14C68 40 102 68 102 104c0 17-10 26-18 30H36c-8-4-18-13-18-30C18 68 52 40 60 14Z" stroke-dasharray="1 5"/>
+<path d="M60 34v78M60 52c-6-10-16-6-13 0M60 52c6-10 16-6 13 0M60 70c-10-14-28-8-24 3 3 6 10 3 8-2M60 70c10-14 28-8 24 3-3 6-10 3-8-2M60 92c-12-16-36-9-31 5 4 8 14 4 10-3M60 92c12-16 36-9 31 5-4 8-14 4-10-3"/>
+<circle cx="60" cy="32" r="4" fill="#F0C46C"/>
+<path d="M38 140v-28l22-10 22 10v28M60 112v28M26 150h68M36 159h48"/></svg>
+
+
+    <svg style="display:none" class="tree" viewBox="0 0 124 160" aria-hidden="true" title="Klik aku!">
+      <defs>
+        <linearGradient id="tg" x1="0" x2="1">
+          <stop offset="0" stop-color="#2FA25F" />
+          <stop offset="1" stop-color="#0B4727" />
+        </linearGradient>
+      </defs>
+      <ellipse cx="62" cy="153" rx="54" ry="5" fill="#000" opacity=".25" />
+      <g class="star">
+        <polygon points="62,6 66,16 77,16 68,22 72,32 62,26 52,32 56,22 47,16 58,16" fill="#FCD34D" stroke="#F59E0B" />
+      </g>
+      <polygon points="62,24 90,72 34,72" fill="url(#tg)" />
+      <polygon points="62,50 100,108 24,108" fill="url(#tg)" />
+      <polygon points="62,82 112,142 12,142" fill="url(#tg)" />
+      <rect x="56" y="142" width="12" height="8" fill="#6B3E1E" />
+      <g fill="#fff" opacity=".92">
+        <path d="M34 72Q41 65 48 72Q55 65 62 72Q69 65 76 72Q83 65 90 72Z" />
+        <path d="M24 108Q33 100 42 108Q52 100 62 108Q72 100 82 108Q91 100 100 108Z" />
+        <path d="M12 142Q24 133 36 142Q49 133 62 142Q75 133 88 142Q100 133 112 142Z" />
+      </g>
+      <g>
+        <circle class="tw" cx="56" cy="46" r="2.6" fill="#EF4444" style="animation-delay:0s" />
+        <circle class="tw" cx="68" cy="60" r="2.6" fill="#FACC15" style="animation-delay:.5s" />
+        <circle class="tw" cx="50" cy="80" r="2.8" fill="#38BDF8" style="animation-delay:1s" />
+        <circle class="tw" cx="74" cy="92" r="2.8" fill="#F472B6" style="animation-delay:1.5s" />
+        <circle class="tw" cx="40" cy="116" r="3" fill="#FACC15" style="animation-delay:.3s" />
+        <circle class="tw" cx="62" cy="122" r="3" fill="#EF4444" style="animation-delay:.9s" />
+        <circle class="tw" cx="86" cy="124" r="3" fill="#38BDF8" style="animation-delay:1.3s" />
+        <circle class="tw" cx="28" cy="134" r="2.6" fill="#F472B6" style="animation-delay:.7s" />
+        <circle class="tw" cx="98" cy="134" r="2.6" fill="#FACC15" style="animation-delay:1.7s" />
+      </g>
+      <rect x="4" y="138" width="16" height="13" rx="1.5" fill="#B91C1C" />
+      <rect x="10.5" y="138" width="3" height="13" fill="#FCD34D" />
+      <rect x="104" y="141" width="15" height="10" rx="1.5" fill="#2563EB" />
+      <rect x="110" y="141" width="3" height="10" fill="#FCD34D" />
+    </svg>
+    <div class="banner">
+      <b>🎄 Selamat Natal 2026</b>
+      <span id="count" style="transition:opacity .35s ease"></span>
+      <button id="snow-toggle" type="button"
+        style="display:block;margin-top:8px;font-size:11px;color:#e8c15a;opacity:.9">❄ Salju: On</button>
+    </div>
+  </aside>
+
+  <main>
+    <div id="sky" aria-hidden="true"></div>
+    <div id="drift" aria-hidden="true"><svg viewBox="0 0 1200 34" preserveAspectRatio="none">
+        <path d="M0 34V20Q70 8 140 18T280 16T420 20T560 14T700 19T840 13T980 18T1120 14T1200 17V34Z"
+          fill="rgba(160,190,255,.45)" />
+        <path d="M0 34V24Q60 10 120 20T240 18T360 22T480 16T600 21T720 15T840 20T960 16T1080 21T1200 17V34Z"
+          fill="rgba(255,255,255,.93)" />
+      </svg></div>
+    <!-- TAB 1: DASHBOARD -->
+    <section id="tab-dash" class="tab on">
+      <div>
+        <h1>Dashboard Kinerja</h1>
+        <p class="sub">Pantau antrean input aktivitas harian dan jalankan otomatisasi secara instan.</p>
+      </div>
+      <div class="card" id="dash-list"></div>
+      <div class="foot">
+        <span class="status" id="dash-status"></span>
+        <button class="btn btn-green" id="go">▶ Jalankan Auto Input</button>
+      </div>
+    </section>
+
+    <!-- TAB 2: INPUT HARIAN -->
+    <section id="tab-input" class="tab">
+      <div>
+        <h1>Input Harian</h1>
+        <p class="sub">Pilih template kegiatan, tanggal, dan topik untuk dimasukkan ke antrean.</p>
+      </div>
+      <div class="card">
+        <div class="row">
+          <input type="text" id="in-search" placeholder="Ketik nama template kegiatan...">
+        </div>
+        <div class="list" id="in-tpl-list"></div>
+        <div class="row in-lower">
+          <div class="cal" id="cal">
+            <div class="cal-head">
+              <button type="button" id="cal-prev" aria-label="Bulan sebelumnya">‹</button>
+              <b id="cal-title"></b>
+              <button type="button" id="cal-next" aria-label="Bulan berikutnya">›</button>
+            </div>
+            <div class="cal-dow">
+              <span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span>
+            </div>
+            <div class="cal-grid" id="cal-grid" role="grid" aria-label="Pilih tanggal"></div>
+            <div class="cal-quick">
+              <button type="button" class="btn btn-soft btn-sm" data-q="today">Hari ini</button>
+              <button type="button" class="btn btn-soft btn-sm" data-q="week">Minggu</button>
+              <button type="button" class="btn btn-soft btn-sm" data-q="month">Bulan</button>
+              <button type="button" class="btn btn-soft btn-sm" data-q="clear">Reset</button>
+            </div>
+          </div>
+          <div class="in-side">
+            <div id="in-selected" class="sel-box">Template Terpilih: (Belum Ada)</div>
+            <div class="field"><label>Topik</label><input type="text" id="in-topic"
+                placeholder="Contoh: Rapat Evaluasi Mingguan"></div>
+            <label class="chk-item" style="align-items:center"><input type="checkbox" id="cal-skipwe" checked> Lewati
+              Sabtu &amp; Minggu saat memilih rentang</label>
+            <div class="row" style="justify-content:space-between"><b>Tanggal terpilih</b><span class="sub"
+                id="in-count"></span></div>
+            <div id="in-dates-chips" class="chips"></div>
+            <div class="sub hint">Klik atau seret untuk memilih rentang · Shift+klik menyambung dari klik terakhir ·
+              titik oranye = sudah ada di antrean</div>
+            <button class="btn" id="in-save">➕ Simpan ke Antrean</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: MANAJEMEN KEGIATAN -->
+    <section id="tab-tpl" class="tab">
+      <div>
+        <h1>Manajemen Kegiatan</h1>
+        <p class="sub">Kelola template kegiatan utama, durasi jam, dan daftar sub-aktivitas.</p>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <div class="row" style="justify-content:space-between">
+            <b>Daftar Template</b>
+            <button class="btn btn-soft btn-sm" id="tpl-dl">⬇ Download Default</button>
+          </div>
+          <div class="list" id="tpl-list"></div>
+        </div>
+        <div class="card">
+          <b id="tpl-form-title">Form Template Kegiatan</b>
+          <div class="field"><label>Kegiatan Utama</label><input type="text" id="tpl-keg"></div>
+          <div class="field"><label>Jumlah Jam</label><input type="number" step="0.5" id="tpl-jam"></div>
+          <div class="field"><label>Cari Sub-Aktivitas</label><input type="text" id="tpl-act-search"
+              placeholder="Cari sub-aktivitas..."></div>
+          <div class="chk-list" id="tpl-acts"></div>
+          <div class="foot">
+            <button class="btn btn-soft" id="tpl-cancel" style="display:none">Batal</button>
+            <button class="btn" id="tpl-save">Simpan Template</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: PENGATURAN -->
+    <section id="tab-sett" class="tab">
+      <div>
+        <h1>Pengaturan & Kredensial</h1>
+        <p class="sub">Atur akun e-Kinerja dan verifikasi status lisensi.</p>
+      </div>
+      <div class="card" style="flex:none">
+        <div class="field"><label>URL Bukti Dukung</label><input type="text" id="set-url"
+            placeholder="https://drive.google.com/..."></div>
+        <div class="field"><label>Username (NIP)</label><input type="text" id="set-user"
+            placeholder="Nomor Induk Pegawai"></div>
+        <div class="field"><label>Password</label><input type="password" id="set-pass" placeholder="Kata sandi akun">
+        </div>
+        <div class="foot"><span></span><button class="btn" id="set-save">Simpan Pengaturan</button></div>
+      </div>
+      <div class="card" style="flex:none">
+        <div class="row" style="justify-content:space-between">
+          <div><b>Status Lisensi:</b> <span id="lic-status" style="margin-left:8px;color:var(--muted)">Belum
+              diverifikasi</span></div>
+          <button class="btn btn-soft" id="lic-check">🔍 Verifikasi Status Lisensi</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="santa" aria-hidden="true">
+    <div class="trail"></div>
+    <svg viewBox="0 0 220 80">
+      <path d="M34 68H120Q132 68 134 56" fill="none" stroke="#FCD34D" stroke-width="3" stroke-linecap="round" />
+      <path d="M60 62V68M105 62V68" stroke="#FCD34D" stroke-width="2.5" stroke-linecap="round" />
+      <path d="M40 40Q38 62 60 62H112Q124 62 126 46H116Q112 54 104 54H64Q54 54 52 40Z" fill="#DC2626" />
+      <circle cx="58" cy="40" r="9" fill="#8B5A2B" />
+      <circle cx="84" cy="38" r="10" fill="#B91C1C" />
+      <circle cx="84" cy="24" r="6" fill="#FDE2C6" />
+      <path d="M79 26Q84 37 89 26Z" fill="#fff" />
+      <path d="M78 22Q84 8 94 18L90 24Z" fill="#DC2626" />
+      <circle cx="94" cy="17" r="3" fill="#fff" />
+      <path d="M120 52Q140 50 162 46" fill="none" stroke="#FCD34D" stroke-width="1.5" />
+      <g stroke="#E7B98A" stroke-width="3" stroke-linecap="round" fill="none">
+        <path d="M165 50L160 63M170 51L173 65M186 51L194 60M191 50L199 58" />
+        <path d="M198 28L196 17M196 17L190 14M196 22L202 16" />
+      </g>
+      <ellipse cx="178" cy="44" rx="18" ry="8" fill="#C08457" />
+      <ellipse cx="200" cy="32" rx="7" ry="5" fill="#C08457" />
+      <circle cx="207" cy="33" r="2.6" fill="#EF4444">
+        <animate attributeName="opacity" values="1;.4;1" dur="1s" repeatCount="indefinite" />
+      </circle>
+    </svg>
+  </div>
+  <div id="toast"></div>
+  <canvas id="fx"></canvas>
+
+  <script src="js/core.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/kegiatan.js"></script>
+  <script src="js/pengaturan.js"></script>
+  <script src="js/bridge.js"></script>
+  <script src="js/fx.js"></script>
+<canvas id="kunang" aria-hidden="true"></canvas>
+<script src="js/kunang.js"></script>
+</body>
+
+</html>

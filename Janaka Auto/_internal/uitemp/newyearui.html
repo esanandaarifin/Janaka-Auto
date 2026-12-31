@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Janaka Auto</title>
+  <link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/theme.css">
+</head>
+
+<body>
+  
+
+  <aside>
+    
+    <div class="brand"><b>Janaka Auto</b><small id="ver-label">Version 1.4.5</small></div>
+    <nav id="nav">
+      <div class="pill" id="pill"></div>
+      <button class="on" data-tab="tab-dash">Dashboard</button>
+      <button data-tab="tab-input">Input Harian</button>
+      <button data-tab="tab-tpl">Manajemen Kegiatan</button>
+      <button data-tab="tab-sett">Pengaturan</button>
+    </nav>
+
+    <div class="banner">
+      <b>Selamat Tahun Baru 2027</b>
+      <span id="count" style="transition:opacity .35s ease"></span>
+      <button id="snow-toggle" type="button"
+        style="display:block;margin-top:8px;font-size:11px;color:#A34300;font-weight:700">✦ Efek: On</button>
+    </div>
+  </aside>
+
+  <main>
+    <!-- TAB 1: DASHBOARD -->
+    <section id="tab-dash" class="tab on">
+      <div>
+        <h1>Dashboard Kinerja</h1>
+        <p class="sub">Pantau antrean input aktivitas harian dan jalankan otomatisasi secara instan.</p>
+      </div>
+      <div class="card" id="dash-list"></div>
+      <div class="foot">
+        <span class="status" id="dash-status"></span>
+        <button class="btn btn-green" id="go">▶ Jalankan Auto Input</button>
+      </div>
+    </section>
+
+    <!-- TAB 2: INPUT HARIAN -->
+    <section id="tab-input" class="tab">
+      <div>
+        <h1>Input Harian</h1>
+        <p class="sub">Pilih template kegiatan, tanggal, dan topik untuk dimasukkan ke antrean.</p>
+      </div>
+      <div class="card">
+        <div class="row">
+          <input type="text" id="in-search" placeholder="Ketik nama template kegiatan...">
+        </div>
+        <div class="list" id="in-tpl-list"></div>
+        <div class="row in-lower">
+          <div class="cal" id="cal">
+            <div class="cal-head">
+              <button type="button" id="cal-prev" aria-label="Bulan sebelumnya">‹</button>
+              <b id="cal-title"></b>
+              <button type="button" id="cal-next" aria-label="Bulan berikutnya">›</button>
+            </div>
+            <div class="cal-dow">
+              <span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span>
+            </div>
+            <div class="cal-grid" id="cal-grid" role="grid" aria-label="Pilih tanggal"></div>
+            <div class="cal-quick">
+              <button type="button" class="btn btn-soft btn-sm" data-q="today">Hari ini</button>
+              <button type="button" class="btn btn-soft btn-sm" data-q="week">Minggu</button>
+              <button type="button" class="btn btn-soft btn-sm" data-q="month">Bulan</button>
+              <button type="button" class="btn btn-soft btn-sm" data-q="clear">Reset</button>
+            </div>
+          </div>
+          <div class="in-side">
+            <div id="in-selected" class="sel-box">Template Terpilih: (Belum Ada)</div>
+            <div class="field"><label>Topik</label><input type="text" id="in-topic"
+                placeholder="Contoh: Rapat Evaluasi Mingguan"></div>
+            <label class="chk-item" style="align-items:center"><input type="checkbox" id="cal-skipwe" checked> Lewati
+              Sabtu &amp; Minggu saat memilih rentang</label>
+            <div class="row" style="justify-content:space-between"><b>Tanggal terpilih</b><span class="sub"
+                id="in-count"></span></div>
+            <div id="in-dates-chips" class="chips"></div>
+            <div class="sub hint">Klik atau seret untuk memilih rentang · Shift+klik menyambung dari klik terakhir ·
+              titik oranye = sudah ada di antrean</div>
+            <button class="btn" id="in-save">➕ Simpan ke Antrean</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: MANAJEMEN KEGIATAN -->
+    <section id="tab-tpl" class="tab">
+      <div>
+        <h1>Manajemen Kegiatan</h1>
+        <p class="sub">Kelola template kegiatan utama, durasi jam, dan daftar sub-aktivitas.</p>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <div class="row" style="justify-content:space-between">
+            <b>Daftar Template</b>
+            <button class="btn btn-soft btn-sm" id="tpl-dl">⬇ Download Default</button>
+          </div>
+          <div class="list" id="tpl-list"></div>
+        </div>
+        <div class="card">
+          <b id="tpl-form-title">Form Template Kegiatan</b>
+          <div class="field"><label>Kegiatan Utama</label><input type="text" id="tpl-keg"></div>
+          <div class="field"><label>Jumlah Jam</label><input type="number" step="0.5" id="tpl-jam"></div>
+          <div class="field"><label>Cari Sub-Aktivitas</label><input type="text" id="tpl-act-search"
+              placeholder="Cari sub-aktivitas..."></div>
+          <div class="chk-list" id="tpl-acts"></div>
+          <div class="foot">
+            <button class="btn btn-soft" id="tpl-cancel" style="display:none">Batal</button>
+            <button class="btn" id="tpl-save">Simpan Template</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: PENGATURAN -->
+    <section id="tab-sett" class="tab">
+      <div>
+        <h1>Pengaturan & Kredensial</h1>
+        <p class="sub">Atur akun e-Kinerja dan verifikasi status lisensi.</p>
+      </div>
+      <div class="card" style="flex:none">
+        <div class="field"><label>URL Bukti Dukung</label><input type="text" id="set-url"
+            placeholder="https://drive.google.com/..."></div>
+        <div class="field"><label>Username (NIP)</label><input type="text" id="set-user"
+            placeholder="Nomor Induk Pegawai"></div>
+        <div class="field"><label>Password</label><input type="password" id="set-pass" placeholder="Kata sandi akun">
+        </div>
+        <div class="foot"><span></span><button class="btn" id="set-save">Simpan Pengaturan</button></div>
+      </div>
+      <div class="card" style="flex:none">
+        <div class="row" style="justify-content:space-between">
+          <div><b>Status Lisensi:</b> <span id="lic-status" style="margin-left:8px;color:var(--muted)">Belum
+              diverifikasi</span></div>
+          <button class="btn btn-soft" id="lic-check">🔍 Verifikasi Status Lisensi</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast"></div>
+
+  <script src="js/core.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/kegiatan.js"></script>
+  <script src="js/pengaturan.js"></script>
+  <script src="js/bridge.js"></script>
+<canvas id="fw"></canvas><div id="intro">JANAKA AUTO</div>
+<script src="js/fx.js"></script>
+</body>
+
+</html>

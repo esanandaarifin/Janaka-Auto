@@ -1,12 +1,12 @@
 {
-  "version": "2.0.6",
+  "version": "2.1.0",
   "files": {
     "Janaka Auto.exe": {
-      "sha256": "464ee0aa831f6b684648ce5a6c8104904e3700f31d7224b71c3cc04926a631ed",
-      "size": 8085624
+      "sha256": "cf8bea6d020b61974d5f64086822232d48584672377ba87e5db6208c599f9cce",
+      "size": 8085666
     },
     "_internal/base_library.zip": {
-      "sha256": "8955fa0f0604b96e1872a2a9690da607eb0f52a3ae3ec189ab8acb55550ac691",
+      "sha256": "61bb33144ad88e26fab2db85c567e8f78ca2c10bee5170ee7ac7dd1d2c194b8c",
       "size": 1425282
     },
     "_internal/libcrypto-3.dll": {
@@ -1253,21 +1253,117 @@
       "sha256": "37fedcffbf73c4eb9f058f47677cb33203a436ff9390e4d38a8e01c9dad28e0b",
       "size": 1335
     },
-    "_internal/ui/defaultui.html": {
-      "sha256": "32880fb70787bea5ad032ad8261086ebeb0c469e887be15fabec2da2c5bba244",
-      "size": 67391
+    "_internal/uidefault/defaultui.html": {
+      "sha256": "995b392b4caa2629e0a818dbc4d5480fb3ee3c101070d4f6c93a389f20262897",
+      "size": 11877
     },
-    "_internal/ui/defaultuibar.html": {
-      "sha256": "6e92af8782c3496dd393a185f35253464a654530796f758683cc066bc191814b",
-      "size": 2335
+    "_internal/uidefault/progress.html": {
+      "sha256": "60d5e2eb60caf1d6c1fcff897564af8d843c069fde89c111c6fcb57be7d254de",
+      "size": 419
     },
-    "_internal/ui/newyearui.html": {
-      "sha256": "3a77f6bcaa16aa3c96661343866aadb16c49234839fd10214569de29e972774d",
-      "size": 47473
+    "_internal/uidefault/css/base.css": {
+      "sha256": "3732caf43c99aaf94ddac1a83d9c5f139b478a354c71e3a0d92f495105e1c333",
+      "size": 13128
     },
-    "_internal/ui/newyearuibar.html": {
-      "sha256": "dde85ef6bec1ce53a6397f21ebc2eeb130c9d63e237ded8ac0a5aa0bbb7a933d",
-      "size": 3584
+    "_internal/uidefault/css/keraton.css": {
+      "sha256": "c3e0473760bf97b00513824816dfe20c85ad28a31337252df86e996cb2f84b86",
+      "size": 5230
+    },
+    "_internal/uidefault/css/night.css": {
+      "sha256": "e6946a6040b90e58233a3d672b6312d5691ea5ced416809460429b3ab4dbe3c3",
+      "size": 11987
+    },
+    "_internal/uidefault/css/progress.css": {
+      "sha256": "5401ef4cc503560a7e1d5bcbf007531ad422320f9316fbf29e540dbc964b5a89",
+      "size": 1274
+    },
+    "_internal/uidefault/js/bridge.js": {
+      "sha256": "93150753a7066dc0b0f9e08770e9af36beba420bd1d6b26a4ace0a4b1b230b58",
+      "size": 1983
+    },
+    "_internal/uidefault/js/core.js": {
+      "sha256": "2c2feb2e26a86bbe5c0a0cf379f9facd73e425699885968109c372017ac0bb6c",
+      "size": 2246
+    },
+    "_internal/uidefault/js/dashboard.js": {
+      "sha256": "f284011c2d6f05a1f836ba9329c7a99d5e8bf4fc0366c46cf5e1ace17bb40535",
+      "size": 1409
+    },
+    "_internal/uidefault/js/fx.js": {
+      "sha256": "40d263a4bc26013d6e5313c57734cb16c5ee51c77123886412b7e30b5e41b55a",
+      "size": 6624
+    },
+    "_internal/uidefault/js/input.js": {
+      "sha256": "2bc17e2c4cf66b62ade68d113d12658806c9754d08f5a4f14e07b335d966645e",
+      "size": 7681
+    },
+    "_internal/uidefault/js/kegiatan.js": {
+      "sha256": "c17c599982fa1e87b2af0aa345879ecbc2bdb92da8c0795cffa8578123a09e60",
+      "size": 3470
+    },
+    "_internal/uidefault/js/kunang.js": {
+      "sha256": "ddb7165d11dada05e779ad19e3f04611f30bb6266ac0965cdab60e9afd9c2d26",
+      "size": 1377
+    },
+    "_internal/uidefault/js/pengaturan.js": {
+      "sha256": "36401b383de70397acc31e0d4e784d6eb269b1b07917656943fcc78229cda68e",
+      "size": 576
+    },
+    "_internal/uidefault/js/progress.js": {
+      "sha256": "0c56bf6624f911506890777ff9861db2e91d51d8a074cd875789fefc7b1dfec5",
+      "size": 693
+    },
+    "_internal/uitemp/newyearui.html": {
+      "sha256": "aab182bf5af5777106a0457e37b90b0e69364de757e926d0255d8a74934b6e6a",
+      "size": 6864
+    },
+    "_internal/uitemp/progress.html": {
+      "sha256": "60d5e2eb60caf1d6c1fcff897564af8d843c069fde89c111c6fcb57be7d254de",
+      "size": 419
+    },
+    "_internal/uitemp/css/base.css": {
+      "sha256": "700151cc960488b942fe9a492f21e880196ef0793aa1ce361d5d43d7e02900a2",
+      "size": 16227
+    },
+    "_internal/uitemp/css/progress.css": {
+      "sha256": "01db474d0dd9e6725e01a6c8fe26c2e7a0cc8ea47da7f85efb5b7dd3789b1468",
+      "size": 2523
+    },
+    "_internal/uitemp/css/theme.css": {
+      "sha256": "a9462d116e4680a8c4d6430c1379c3995a9f19e034b44dc6b68fc2f24be0ace2",
+      "size": 4641
+    },
+    "_internal/uitemp/js/bridge.js": {
+      "sha256": "37c4cd3e63e8a93827bf55f824ebf0f15a144723efed35b8911913f46b13d3a9",
+      "size": 1717
+    },
+    "_internal/uitemp/js/core.js": {
+      "sha256": "4a62462a102b52ce22f575afcd09575c364a506cf3390ec706dead499609516b",
+      "size": 1535
+    },
+    "_internal/uitemp/js/dashboard.js": {
+      "sha256": "f284011c2d6f05a1f836ba9329c7a99d5e8bf4fc0366c46cf5e1ace17bb40535",
+      "size": 1409
+    },
+    "_internal/uitemp/js/fx.js": {
+      "sha256": "df8ca8b5ccc0d5a2a981e0840a1e16bfebb70628a965f4a91c5953919ef6da38",
+      "size": 3491
+    },
+    "_internal/uitemp/js/input.js": {
+      "sha256": "2bc17e2c4cf66b62ade68d113d12658806c9754d08f5a4f14e07b335d966645e",
+      "size": 7681
+    },
+    "_internal/uitemp/js/kegiatan.js": {
+      "sha256": "c17c599982fa1e87b2af0aa345879ecbc2bdb92da8c0795cffa8578123a09e60",
+      "size": 3470
+    },
+    "_internal/uitemp/js/pengaturan.js": {
+      "sha256": "36401b383de70397acc31e0d4e784d6eb269b1b07917656943fcc78229cda68e",
+      "size": 576
+    },
+    "_internal/uitemp/js/progress.js": {
+      "sha256": "0c56bf6624f911506890777ff9861db2e91d51d8a074cd875789fefc7b1dfec5",
+      "size": 693
     },
     "_internal/webview/errors.py": {
       "sha256": "b319289c54650e4fe92313f798837858c567ddee39bc0cef49056ca528acc11f",

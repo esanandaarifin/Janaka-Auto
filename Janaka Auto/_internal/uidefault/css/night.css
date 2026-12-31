@@ -1,0 +1,666 @@
+    /* ===== Xmas Night Edition ===== */
+    body.xmas {
+      color-scheme: dark;
+      --bg: #0A1424;
+      --card: rgba(255, 255, 255, .055);
+      --sub: rgba(255, 255, 255, .07);
+      --line: rgba(252, 211, 77, .32);
+      --ink: #FFF6E5;
+      --muted: #F0C9A4;
+      --gold: #FCD34D;
+      --gold-ink: #3B0A10;
+      --pine: #16a34a
+    }
+
+    body.xmas input[type="text"],
+    body.xmas input[type="password"],
+    body.xmas input[type="date"],
+    body.xmas input[type="number"] {
+      background: rgba(255, 255, 255, .07);
+      color: var(--ink)
+    }
+
+    body.xmas input::placeholder {
+      color: rgba(240, 201, 164, .55)
+    }
+
+    body.xmas input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(252, 211, 77, .18)
+    }
+
+    body.xmas ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px
+    }
+
+    body.xmas ::-webkit-scrollbar-thumb {
+      background: rgba(252, 211, 77, .35);
+      border-radius: 8px
+    }
+
+    body.xmas ::-webkit-scrollbar-track {
+      background: transparent
+    }
+
+    body.xmas main {
+      position: relative;
+      background:
+        radial-gradient(900px 520px at 92% -12%, rgba(185, 28, 28, .38), transparent 60%),
+        radial-gradient(820px 520px at 4% 112%, rgba(21, 128, 61, .36), transparent 60%),
+        linear-gradient(160deg, #0B1B33, #0A1424 60%, #10192B)
+    }
+
+    body.xmas main>* {
+      position: relative;
+      z-index: 1
+    }
+
+    body.xmas main>#sky,
+    body.xmas main>#drift {
+      position: absolute;
+      z-index: 0
+    }
+
+    #sky {
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none
+    }
+
+    #sky::before {
+      content: "";
+      position: absolute;
+      inset: -20% -10% auto -10%;
+      height: 62%;
+      filter: blur(34px);
+      background: radial-gradient(60% 80% at 30% 40%, rgba(34, 197, 94, .22), transparent 70%), radial-gradient(50% 70% at 72% 30%, rgba(56, 189, 248, .18), transparent 70%);
+      animation: aurora 14s ease-in-out infinite alternate
+    }
+
+    @keyframes aurora {
+      to {
+        transform: translateX(8%) skewX(-6deg);
+        opacity: .65
+      }
+    }
+
+    #sky .st {
+      position: absolute;
+      width: var(--s);
+      height: var(--s);
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 6px 1px rgba(255, 255, 255, .7);
+      animation: twk var(--d) ease-in-out infinite
+    }
+
+    @keyframes twk {
+
+      0%,
+      100% {
+        opacity: .15;
+        transform: scale(.7)
+      }
+
+      50% {
+        opacity: 1;
+        transform: scale(1.15)
+      }
+    }
+
+    #drift {
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 34px;
+      pointer-events: none
+    }
+
+    #drift svg {
+      width: 100%;
+      height: 100%;
+      display: block
+    }
+
+    body.xmas .card {
+      backdrop-filter: blur(14px) saturate(140%);
+      -webkit-backdrop-filter: blur(14px) saturate(140%);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .12)
+    }
+
+    body.xmas h1 {
+      background: linear-gradient(90deg, #FFF3B0, #FCD34D 45%, #F59E0B);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 16px rgba(252, 211, 77, .3))
+    }
+
+    body.xmas .btn:hover {
+      transform: translateY(-1px)
+    }
+
+    body.xmas .btn:active {
+      transform: scale(.98)
+    }
+
+    body.xmas .btn-green {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #22c55e, #15803d);
+      color: #fff;
+      box-shadow: 0 0 0 0 rgba(34, 197, 94, .55), 0 6px 22px rgba(34, 197, 94, .35), inset 0 1px 0 rgba(255, 255, 255, .35);
+      animation: pulse 2.2s infinite
+    }
+
+    body.xmas .btn-green:disabled {
+      animation: none
+    }
+
+    body.xmas .btn-green::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -60%;
+      width: 40%;
+      height: 100%;
+      transform: skewX(-20deg);
+      background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .38), transparent);
+      animation: shine 3.5s infinite
+    }
+
+    @keyframes pulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, .55), 0 6px 22px rgba(34, 197, 94, .35), inset 0 1px 0 rgba(255, 255, 255, .35)
+      }
+
+      70%,
+      100% {
+        box-shadow: 0 0 0 16px rgba(34, 197, 94, 0), 0 6px 22px rgba(34, 197, 94, .35), inset 0 1px 0 rgba(255, 255, 255, .35)
+      }
+    }
+
+    @keyframes shine {
+      0% {
+        left: -60%
+      }
+
+      60%,
+      100% {
+        left: 130%
+      }
+    }
+
+    .empty .ico {
+      position: relative;
+      display: inline-block;
+      animation: float 3.2s ease-in-out infinite
+    }
+
+    .empty .ico svg {
+      width: 76px;
+      height: 76px;
+      filter: drop-shadow(0 0 14px rgba(252, 211, 77, .45))
+    }
+
+    .empty .sp {
+      position: absolute;
+      color: #FFF3B0;
+      font-size: 15px;
+      text-shadow: 0 0 8px #FCD34D;
+      animation: twk var(--d, 2s) ease-in-out infinite
+    }
+
+    @keyframes float {
+      50% {
+        transform: translateY(-8px)
+      }
+    }
+
+    body.xmas .empty h2 {
+      color: #FFF3B0
+    }
+
+    aside::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 70px;
+      width: 230px;
+      height: 230px;
+      transform: translateX(-50%);
+      pointer-events: none;
+      background: radial-gradient(circle, rgba(252, 211, 77, .26), transparent 65%);
+      animation: halo 3.6s ease-in-out infinite
+    }
+
+    @keyframes halo {
+      50% {
+        opacity: .55
+      }
+    }
+
+    .tree {
+      position: relative;
+      z-index: 1;
+      filter: drop-shadow(0 0 16px rgba(252, 211, 77, .35))
+    }
+
+    #santa {
+      position: fixed;
+      top: 24px;
+      left: 0;
+      width: 130px;
+      height: 47px;
+      z-index: 19;
+      pointer-events: none;
+      display: none;
+      filter: drop-shadow(0 0 8px rgba(252, 211, 77, .45))
+    }
+
+    #santa.fly {
+      display: block;
+      animation: fly 18s linear forwards
+    }
+
+    #santa svg {
+      position: relative;
+      width: 130px;
+      height: 47px;
+      display: block
+    }
+
+    #santa .trail {
+      position: absolute;
+      left: -140px;
+      top: 39px;
+      width: 160px;
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, transparent, rgba(252, 211, 77, .8))
+    }
+
+    @keyframes fly {
+      from {
+        transform: translate(-180px, 6px) rotate(2deg)
+      }
+
+      50% {
+        transform: translate(50vw, -4px) rotate(-3deg)
+      }
+
+      to {
+        transform: translate(calc(100vw + 40px), 8px) rotate(2deg)
+      }
+    }
+
+    /* ===== Basis 720p (kompak) =====
+   Semua ukuran di bawah dirancang untuk layar 1280x720. Skala laptop 1080p (1,5x) menyusul. */
+    body {
+      font-size: 12px
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="date"],
+    input[type="number"] {
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 8px
+    }
+
+    .candy {
+      height: 3px
+    }
+
+    aside {
+      width: 176px;
+      padding: 28px 6px 10px
+    }
+
+    .garland {
+      height: 24px
+    }
+
+    .brand {
+      padding: 4px 6px 12px
+    }
+
+    .brand b {
+      font-size: 16px
+    }
+
+    .brand small {
+      font-size: 10px
+    }
+
+    nav {
+      gap: 8px
+    }
+
+    .pill {
+      height: 38px;
+      border-radius: 10px
+    }
+
+    nav button {
+      height: 38px;
+      padding: 0 10px;
+      font-size: 12.5px;
+      border-radius: 10px
+    }
+
+    nav button:hover {
+      padding-left: 13px
+    }
+
+    .tree {
+      width: 92px;
+      margin: auto auto 10px
+    }
+
+    aside::before {
+      width: 190px;
+      height: 190px;
+      bottom: 50px
+    }
+
+    .banner {
+      padding: 7px 10px;
+      border-radius: 11px
+    }
+
+    .banner b {
+      font-size: 11.5px
+    }
+
+    .banner span {
+      font-size: 10px
+    }
+
+    #snow-toggle {
+      font-size: 10px !important;
+      margin-top: 5px !important
+    }
+
+    main {
+      padding: 14px 18px;
+      gap: 8px
+    }
+
+    body.xmas main {
+      padding-bottom: 26px
+    }
+
+    .tab {
+      gap: 10px
+    }
+
+    h1 {
+      font-size: 21px;
+      letter-spacing: -.3px
+    }
+
+    .sub {
+      font-size: 11.5px
+    }
+
+    .card {
+      border-radius: 12px;
+      padding: 12px;
+      gap: 9px
+    }
+
+    .empty {
+      padding: 20px
+    }
+
+    .empty svg {
+      width: 40px;
+      height: 40px
+    }
+
+    .empty .ico svg {
+      width: 58px;
+      height: 58px
+    }
+
+    .empty h2 {
+      font-size: 15px;
+      margin: 10px 0 4px
+    }
+
+    .empty p {
+      font-size: 11.5px
+    }
+
+    .empty .sp {
+      font-size: 12px
+    }
+
+    .status {
+      font-size: 11.5px
+    }
+
+    .btn {
+      height: 32px;
+      padding: 0 14px;
+      font-size: 12px;
+      border-radius: 8px;
+      gap: 6px
+    }
+
+    .btn-green {
+      height: 38px;
+      padding: 0 20px;
+      font-size: 13px
+    }
+
+    .btn-del {
+      height: 26px;
+      padding: 0 8px;
+      font-size: 11px;
+      border-radius: 7px
+    }
+
+    .btn-sm {
+      height: 26px;
+      padding: 0 8px;
+      font-size: 11px;
+      border-radius: 7px
+    }
+
+    .row {
+      gap: 10px
+    }
+
+    .grid2 {
+      gap: 12px
+    }
+
+    .item {
+      padding: 8px 10px;
+      border-radius: 8px
+    }
+
+    .badge {
+      padding: 2px 7px;
+      font-size: 10px;
+      border-radius: 5px
+    }
+
+    .sublist {
+      font-size: 11px;
+      padding-left: 12px;
+      margin-top: 4px
+    }
+
+    .chk-list {
+      padding: 6px;
+      gap: 5px;
+      border-radius: 8px
+    }
+
+    .chk-item {
+      font-size: 11.5px
+    }
+
+    .chk-item input {
+      width: 14px;
+      height: 14px
+    }
+
+    .field {
+      gap: 4px
+    }
+
+    .field label {
+      font-size: 11.5px
+    }
+
+    .cal {
+      width: 236px;
+      padding: 8px;
+      border-radius: 11px
+    }
+
+    .cal-head {
+      margin-bottom: 4px
+    }
+
+    .cal-head b {
+      font-size: 12.5px
+    }
+
+    .cal-head button {
+      width: 26px;
+      height: 26px;
+      font-size: 16px
+    }
+
+    .cal-dow span {
+      font-size: 10px
+    }
+
+    .cd {
+      height: 29px;
+      font-size: 11.5px
+    }
+
+    .cd span {
+      width: 26px;
+      height: 26px;
+      margin: 1.5px auto
+    }
+
+    .cd.sel::before {
+      top: 1.5px;
+      bottom: 1.5px
+    }
+
+    .cal-quick {
+      gap: 5px;
+      margin-top: 6px
+    }
+
+    #in-tpl-list {
+      min-height: 90px
+    }
+
+    #in-selected {
+      font-size: 11.5px !important
+    }
+
+    #tab-input .sub[style] {
+      font-size: 10.5px !important
+    }
+
+    #tab-input b[style] {
+      font-size: 11.5px !important
+    }
+
+    #toast {
+      right: 16px;
+      bottom: 16px;
+      max-width: 320px;
+      padding: 9px 13px;
+      border-radius: 10px;
+      font-size: 12px
+    }
+
+    #drift {
+      height: 20px
+    }
+
+    /* --- Input Harian: manfaatkan ruang kosong --- */
+    .in-lower {
+      flex: none;
+      align-items: stretch;
+      gap: 16px
+    }
+
+    .in-side {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px
+    }
+
+    .sel-box {
+      padding: 7px 10px;
+      border: 1px dashed var(--line);
+      border-radius: 8px;
+      background: var(--sub);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1.35
+    }
+
+    .chips {
+      flex: 1;
+      min-height: 42px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      overflow: auto;
+      align-content: flex-start;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 7px;
+      background: var(--sub)
+    }
+
+    .hint {
+      font-size: 10.5px;
+      line-height: 1.4
+    }
+
+    .in-side .btn {
+      width: 100%
+    }
+
+    .in-side b {
+      font-size: 11.5px
+    }
+
+    .cal-quick {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px
+    }
+
+    .cal-quick .btn {
+      padding: 0 2px;
+      font-size: 11px
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      * {
+        animation: none !important;
+        transition: none !important
+      }
+    }
+  
