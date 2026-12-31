@@ -1,0 +1,2149 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Janaka Bot</title>
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --card: #fff;
+      --sub: #F1F5F9;
+      --line: #E2E8F0;
+      --ink: #0F172A;
+      --muted: #64748B;
+      --gold: #2563EB;
+      --gold-ink: #fff;
+      --pine: #15803D;
+      --rose: #DC2626;
+      --amber: #D97706;
+      --font: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif
+    }
+
+    body.xmas {
+      --bg: #FFF8F2;
+      --card: #fff;
+      --sub: #FEF6EA;
+      --line: #EBCB8B;
+      --ink: #2D1212;
+      --muted: #7C2D12;
+      --gold: #e8c15a;
+      --gold-ink: #3B0A10;
+      --pine: #1f5d3b
+    }
+
+    body:not(.xmas) #sky,
+    body:not(.xmas) #drift,
+    body:not(.xmas) #santa,
+    body:not(.xmas) .candy,
+    body:not(.xmas) .garland,
+    body:not(.xmas) .tree,
+    body:not(.xmas) .banner,
+    body:not(.xmas) #fx {
+      display: none
+    }
+
+    body:not(.xmas) aside {
+      background: linear-gradient(180deg, #1E293B, #0F172A);
+      color: #E2E8F0;
+      padding-top: 24px
+    }
+
+    body:not(.xmas) .brand b {
+      color: #fff;
+      text-shadow: none
+    }
+
+    body:not(.xmas) .pill {
+      background: var(--gold);
+      box-shadow: 0 6px 18px rgba(37, 99, 235, .35)
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0
+    }
+
+    html,
+    body {
+      height: 100%
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--ink);
+      display: flex;
+      overflow: hidden;
+      opacity: 0;
+      transition: opacity .18s ease-out
+    }
+
+    body.ready {
+      opacity: 1
+    }
+
+    button,
+    input {
+      font: inherit;
+      color: inherit
+    }
+
+    button {
+      border: 0;
+      background: none;
+      cursor: pointer
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="date"],
+    input[type="number"] {
+      width: 100%;
+      height: 38px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+      outline: none
+    }
+
+    input:focus {
+      border-color: var(--gold)
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px
+    }
+
+    .candy {
+      position: fixed;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 4px;
+      z-index: 30;
+      background: repeating-linear-gradient(90deg, #B91C1C 0 16px, #FCD34D 16px 32px, #15803D 32px 48px, #FCD34D 48px 64px);
+      background-size: 64px 100%;
+      animation: slide 3s linear infinite
+    }
+
+    @keyframes slide {
+      to {
+        background-position: 64px 0
+      }
+    }
+
+    aside {
+      width: 211px;
+      flex: none;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 34px 8px 14px;
+      color: #FDEBC8;
+      overflow: hidden;
+      background: linear-gradient(180deg, #8B1226, #3F0813)
+    }
+
+    .garland {
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 28px;
+      pointer-events: none
+    }
+
+    .garland svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%
+    }
+
+    .bulb {
+      position: absolute;
+      width: 8px;
+      height: 11px;
+      border-radius: 50% 50% 55% 55%;
+      animation: glow 1.8s ease-in-out infinite;
+      background: var(--c)
+    }
+
+    .bulb::after {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--c) 0, transparent 70%);
+      opacity: .55
+    }
+
+    @keyframes glow {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1)
+      }
+
+      50% {
+        opacity: .35;
+        transform: scale(.92)
+      }
+    }
+
+    .brand {
+      padding: 10px 6px 22px
+    }
+
+    .brand b {
+      display: block;
+      font-size: 19px;
+      color: #FCD34D;
+      text-shadow: 0 0 14px rgba(252, 211, 77, .45)
+    }
+
+    .brand small {
+      font-size: 11.5px;
+      opacity: .85
+    }
+
+    nav {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 10px
+    }
+
+    .pill {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #FFD97A, #F5C451);
+      box-shadow: 0 6px 20px rgba(245, 196, 81, .35), inset 0 1px 0 rgba(255, 255, 255, .5);
+      transition: transform .45s cubic-bezier(.3, 1.35, .5, 1)
+    }
+
+    nav button {
+      position: relative;
+      z-index: 1;
+      height: 48px;
+      padding: 0 12px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14.5px;
+      text-align: left;
+      transition: background .25s, color .25s, padding .25s
+    }
+
+    nav button:hover {
+      background: rgba(255, 255, 255, .08);
+      padding-left: 16px
+    }
+
+    nav button.on {
+      color: var(--gold-ink);
+      background: none;
+      padding-left: 12px
+    }
+
+    .tree {
+      margin: auto auto 14px;
+      width: 124px;
+      overflow: visible
+    }
+
+    .tree {
+      cursor: pointer
+    }
+
+    .tw {
+      animation: tw 2.4s ease-in-out infinite
+    }
+
+    @keyframes tw {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: .25
+      }
+    }
+
+    .star {
+      transform-origin: 62px 20px;
+      animation: star 2.6s ease-in-out infinite;
+      filter: drop-shadow(0 0 6px #FFF3B0)
+    }
+
+    @keyframes star {
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 1
+      }
+
+      50% {
+        transform: scale(1.15);
+        opacity: .8
+      }
+    }
+
+    .banner {
+      position: relative;
+      border: 1px solid #FCD34D;
+      background: rgba(74, 10, 20, .8);
+      border-radius: 14px;
+      padding: 11px 14px;
+      overflow: hidden
+    }
+
+    .banner b {
+      display: block;
+      color: #FCD34D;
+      font-size: 13px
+    }
+
+    .banner span {
+      font-size: 11.5px
+    }
+
+    main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 24px 22px 18px;
+      gap: 10px;
+      overflow: hidden
+    }
+
+    .tab {
+      display: none;
+      flex: 1;
+      min-height: 0;
+      flex-direction: column;
+      gap: 12px
+    }
+
+    .tab.on {
+      display: flex
+    }
+
+    h1 {
+      font-size: 28px;
+      letter-spacing: -.4px
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 13.5px
+    }
+
+    .card {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow: auto
+    }
+
+    .empty {
+      margin: auto;
+      text-align: center;
+      padding: 30px
+    }
+
+    .empty svg {
+      width: 48px;
+      height: 48px;
+      fill: none;
+      stroke: var(--gold);
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round
+    }
+
+    .empty h2 {
+      font-size: 18px;
+      margin: 12px 0 6px
+    }
+
+    .empty p {
+      font-size: 13.5px;
+      color: var(--muted)
+    }
+
+    .foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px
+    }
+
+    .status {
+      font-size: 13px;
+      color: var(--muted)
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13.5px;
+      background: var(--gold);
+      color: var(--gold-ink);
+      transition: opacity .15s, transform .15s
+    }
+
+    .btn:hover {
+      opacity: .92
+    }
+
+    .btn:active {
+      transform: scale(.98)
+    }
+
+    .btn:disabled {
+      opacity: .5;
+      cursor: not-allowed
+    }
+
+    .btn-green {
+      background: var(--pine);
+      color: #fff;
+      height: 46px;
+      padding: 0 24px;
+      font-size: 15px
+    }
+
+    .btn-soft {
+      background: var(--sub);
+      color: var(--ink);
+      border: 1px solid var(--line)
+    }
+
+    .btn-del {
+      background: #FEE2E2;
+      color: var(--rose);
+      height: 30px;
+      padding: 0 10px;
+      font-size: 12px;
+      border-radius: 8px
+    }
+
+    .btn-sm {
+      height: 30px;
+      padding: 0 10px;
+      font-size: 12px;
+      border-radius: 8px
+    }
+
+    .row {
+      display: flex;
+      gap: 12px;
+      align-items: center
+    }
+
+    .grid2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      flex: 1;
+      min-height: 0
+    }
+
+    .list {
+      flex: 1;
+      overflow: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-right: 4px
+    }
+
+    .item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--sub)
+    }
+
+    .item.sel {
+      background: var(--gold);
+      color: var(--gold-ink);
+      border-color: var(--gold)
+    }
+
+    .badge {
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase
+    }
+
+    .b-pending {
+      background: #DBEAFE;
+      color: #1D4ED8
+    }
+
+    .b-gagal {
+      background: #FEE2E2;
+      color: var(--rose)
+    }
+
+    .b-sukses {
+      background: #D1FAE5;
+      color: #065F46
+    }
+
+    .sublist {
+      margin-top: 6px;
+      padding-left: 14px;
+      font-size: 12px;
+      color: var(--muted)
+    }
+
+    .chk-list {
+      flex: 1;
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px;
+      background: var(--sub);
+      display: flex;
+      flex-direction: column;
+      gap: 6px
+    }
+
+    .chk-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 12.5px;
+      cursor: pointer
+    }
+
+    .chk-item input {
+      width: 16px;
+      height: 16px;
+      margin-top: 2px;
+      flex: none
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px
+    }
+
+    .field label {
+      font-size: 12.5px;
+      font-weight: 700
+    }
+
+    .cal {
+      width: 272px;
+      flex: none;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--sub);
+      user-select: none
+    }
+
+    .cal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px
+    }
+
+    .cal-head b {
+      font-size: 14px
+    }
+
+    .cal-head button {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-size: 18px;
+      line-height: 1
+    }
+
+    .cal-head button:hover {
+      background: var(--line)
+    }
+
+    .cal-dow,
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr)
+    }
+
+    .cal-dow span {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 2px 0
+    }
+
+    .cal-grid {
+      overflow: hidden
+    }
+
+    .cal-grid.go-n {
+      animation: calN .2s ease-out
+    }
+
+    .cal-grid.go-p {
+      animation: calP .2s ease-out
+    }
+
+    @keyframes calN {
+      from {
+        opacity: 0;
+        transform: translateX(14px)
+      }
+    }
+
+    @keyframes calP {
+      from {
+        opacity: 0;
+        transform: translateX(-14px)
+      }
+    }
+
+    .cd {
+      height: 34px;
+      padding: 0;
+      min-width: 0;
+      position: relative;
+      font-size: 12.5px;
+      touch-action: none
+    }
+
+    .cd span {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      margin: 2px auto;
+      border-radius: 50%;
+      transition: background .12s, color .12s
+    }
+
+    .cd:hover span {
+      background: var(--line)
+    }
+
+    .cd.out {
+      opacity: .4
+    }
+
+    .cd.we {
+      color: var(--rose)
+    }
+
+    .cd.today span {
+      box-shadow: inset 0 0 0 1.5px var(--gold)
+    }
+
+    .cd.sel span {
+      background: var(--gold);
+      color: var(--gold-ink);
+      font-weight: 700
+    }
+
+    .cd.sel::before {
+      content: "";
+      position: absolute;
+      top: 2px;
+      bottom: 2px;
+      left: 50%;
+      right: 50%;
+      background: color-mix(in srgb, var(--gold) 30%, transparent)
+    }
+
+    .cd.sel.cl::before {
+      left: 0
+    }
+
+    .cd.sel.cr::before {
+      right: 0
+    }
+
+    .cd.q::after {
+      content: "";
+      position: absolute;
+      z-index: 2;
+      bottom: 3px;
+      left: 50%;
+      width: 4px;
+      height: 4px;
+      margin-left: -2px;
+      border-radius: 50%;
+      background: var(--amber)
+    }
+
+    .cal-quick {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+      flex-wrap: wrap
+    }
+
+    #in-tpl-list {
+      min-height: 110px
+    }
+
+    #toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 60;
+      max-width: 380px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: #1E293B;
+      color: #F8FAFC;
+      font-size: 13.5px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, .25);
+      border: 1px solid #F5C451;
+      display: none
+    }
+
+    canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 20
+    }
+
+    /* ===== Xmas Night Edition ===== */
+    body.xmas {
+      color-scheme: dark;
+      --bg: #0A1424;
+      --card: rgba(255, 255, 255, .055);
+      --sub: rgba(255, 255, 255, .07);
+      --line: rgba(252, 211, 77, .32);
+      --ink: #FFF6E5;
+      --muted: #F0C9A4;
+      --gold: #FCD34D;
+      --gold-ink: #3B0A10;
+      --pine: #16a34a
+    }
+
+    body.xmas input[type="text"],
+    body.xmas input[type="password"],
+    body.xmas input[type="date"],
+    body.xmas input[type="number"] {
+      background: rgba(255, 255, 255, .07);
+      color: var(--ink)
+    }
+
+    body.xmas input::placeholder {
+      color: rgba(240, 201, 164, .55)
+    }
+
+    body.xmas input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(252, 211, 77, .18)
+    }
+
+    body.xmas ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px
+    }
+
+    body.xmas ::-webkit-scrollbar-thumb {
+      background: rgba(252, 211, 77, .35);
+      border-radius: 8px
+    }
+
+    body.xmas ::-webkit-scrollbar-track {
+      background: transparent
+    }
+
+    body.xmas main {
+      position: relative;
+      background:
+        radial-gradient(900px 520px at 92% -12%, rgba(185, 28, 28, .38), transparent 60%),
+        radial-gradient(820px 520px at 4% 112%, rgba(21, 128, 61, .36), transparent 60%),
+        linear-gradient(160deg, #0B1B33, #0A1424 60%, #10192B)
+    }
+
+    body.xmas main>* {
+      position: relative;
+      z-index: 1
+    }
+
+    body.xmas main>#sky,
+    body.xmas main>#drift {
+      position: absolute;
+      z-index: 0
+    }
+
+    #sky {
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none
+    }
+
+    #sky::before {
+      content: "";
+      position: absolute;
+      inset: -20% -10% auto -10%;
+      height: 62%;
+      filter: blur(34px);
+      background: radial-gradient(60% 80% at 30% 40%, rgba(34, 197, 94, .22), transparent 70%), radial-gradient(50% 70% at 72% 30%, rgba(56, 189, 248, .18), transparent 70%);
+      animation: aurora 14s ease-in-out infinite alternate
+    }
+
+    @keyframes aurora {
+      to {
+        transform: translateX(8%) skewX(-6deg);
+        opacity: .65
+      }
+    }
+
+    #sky .st {
+      position: absolute;
+      width: var(--s);
+      height: var(--s);
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 6px 1px rgba(255, 255, 255, .7);
+      animation: twk var(--d) ease-in-out infinite
+    }
+
+    @keyframes twk {
+
+      0%,
+      100% {
+        opacity: .15;
+        transform: scale(.7)
+      }
+
+      50% {
+        opacity: 1;
+        transform: scale(1.15)
+      }
+    }
+
+    #drift {
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 34px;
+      pointer-events: none
+    }
+
+    #drift svg {
+      width: 100%;
+      height: 100%;
+      display: block
+    }
+
+    body.xmas .card {
+      backdrop-filter: blur(14px) saturate(140%);
+      -webkit-backdrop-filter: blur(14px) saturate(140%);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .12)
+    }
+
+    body.xmas h1 {
+      background: linear-gradient(90deg, #FFF3B0, #FCD34D 45%, #F59E0B);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 16px rgba(252, 211, 77, .3))
+    }
+
+    body.xmas .btn:hover {
+      transform: translateY(-1px)
+    }
+
+    body.xmas .btn:active {
+      transform: scale(.98)
+    }
+
+    body.xmas .btn-green {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #22c55e, #15803d);
+      color: #fff;
+      box-shadow: 0 0 0 0 rgba(34, 197, 94, .55), 0 6px 22px rgba(34, 197, 94, .35), inset 0 1px 0 rgba(255, 255, 255, .35);
+      animation: pulse 2.2s infinite
+    }
+
+    body.xmas .btn-green:disabled {
+      animation: none
+    }
+
+    body.xmas .btn-green::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -60%;
+      width: 40%;
+      height: 100%;
+      transform: skewX(-20deg);
+      background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .38), transparent);
+      animation: shine 3.5s infinite
+    }
+
+    @keyframes pulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, .55), 0 6px 22px rgba(34, 197, 94, .35), inset 0 1px 0 rgba(255, 255, 255, .35)
+      }
+
+      70%,
+      100% {
+        box-shadow: 0 0 0 16px rgba(34, 197, 94, 0), 0 6px 22px rgba(34, 197, 94, .35), inset 0 1px 0 rgba(255, 255, 255, .35)
+      }
+    }
+
+    @keyframes shine {
+      0% {
+        left: -60%
+      }
+
+      60%,
+      100% {
+        left: 130%
+      }
+    }
+
+    .empty .ico {
+      position: relative;
+      display: inline-block;
+      animation: float 3.2s ease-in-out infinite
+    }
+
+    .empty .ico svg {
+      width: 76px;
+      height: 76px;
+      filter: drop-shadow(0 0 14px rgba(252, 211, 77, .45))
+    }
+
+    .empty .sp {
+      position: absolute;
+      color: #FFF3B0;
+      font-size: 15px;
+      text-shadow: 0 0 8px #FCD34D;
+      animation: twk var(--d, 2s) ease-in-out infinite
+    }
+
+    @keyframes float {
+      50% {
+        transform: translateY(-8px)
+      }
+    }
+
+    body.xmas .empty h2 {
+      color: #FFF3B0
+    }
+
+    aside::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 70px;
+      width: 230px;
+      height: 230px;
+      transform: translateX(-50%);
+      pointer-events: none;
+      background: radial-gradient(circle, rgba(252, 211, 77, .26), transparent 65%);
+      animation: halo 3.6s ease-in-out infinite
+    }
+
+    @keyframes halo {
+      50% {
+        opacity: .55
+      }
+    }
+
+    .tree {
+      position: relative;
+      z-index: 1;
+      filter: drop-shadow(0 0 16px rgba(252, 211, 77, .35))
+    }
+
+    #santa {
+      position: fixed;
+      top: 24px;
+      left: 0;
+      width: 130px;
+      height: 47px;
+      z-index: 19;
+      pointer-events: none;
+      display: none;
+      filter: drop-shadow(0 0 8px rgba(252, 211, 77, .45))
+    }
+
+    #santa.fly {
+      display: block;
+      animation: fly 18s linear forwards
+    }
+
+    #santa svg {
+      position: relative;
+      width: 130px;
+      height: 47px;
+      display: block
+    }
+
+    #santa .trail {
+      position: absolute;
+      left: -140px;
+      top: 39px;
+      width: 160px;
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, transparent, rgba(252, 211, 77, .8))
+    }
+
+    @keyframes fly {
+      from {
+        transform: translate(-180px, 6px) rotate(2deg)
+      }
+
+      50% {
+        transform: translate(50vw, -4px) rotate(-3deg)
+      }
+
+      to {
+        transform: translate(calc(100vw + 40px), 8px) rotate(2deg)
+      }
+    }
+
+    /* ===== Basis 720p (kompak) =====
+   Semua ukuran di bawah dirancang untuk layar 1280x720. Skala laptop 1080p (1,5x) menyusul. */
+    body {
+      font-size: 12px
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="date"],
+    input[type="number"] {
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 8px
+    }
+
+    .candy {
+      height: 3px
+    }
+
+    aside {
+      width: 176px;
+      padding: 28px 6px 10px
+    }
+
+    .garland {
+      height: 24px
+    }
+
+    .brand {
+      padding: 4px 6px 12px
+    }
+
+    .brand b {
+      font-size: 16px
+    }
+
+    .brand small {
+      font-size: 10px
+    }
+
+    nav {
+      gap: 8px
+    }
+
+    .pill {
+      height: 38px;
+      border-radius: 10px
+    }
+
+    nav button {
+      height: 38px;
+      padding: 0 10px;
+      font-size: 12.5px;
+      border-radius: 10px
+    }
+
+    nav button:hover {
+      padding-left: 13px
+    }
+
+    .tree {
+      width: 92px;
+      margin: auto auto 10px
+    }
+
+    aside::before {
+      width: 190px;
+      height: 190px;
+      bottom: 50px
+    }
+
+    .banner {
+      padding: 7px 10px;
+      border-radius: 11px
+    }
+
+    .banner b {
+      font-size: 11.5px
+    }
+
+    .banner span {
+      font-size: 10px
+    }
+
+    #snow-toggle {
+      font-size: 10px !important;
+      margin-top: 5px !important
+    }
+
+    main {
+      padding: 14px 18px;
+      gap: 8px
+    }
+
+    body.xmas main {
+      padding-bottom: 26px
+    }
+
+    .tab {
+      gap: 10px
+    }
+
+    h1 {
+      font-size: 21px;
+      letter-spacing: -.3px
+    }
+
+    .sub {
+      font-size: 11.5px
+    }
+
+    .card {
+      border-radius: 12px;
+      padding: 12px;
+      gap: 9px
+    }
+
+    .empty {
+      padding: 20px
+    }
+
+    .empty svg {
+      width: 40px;
+      height: 40px
+    }
+
+    .empty .ico svg {
+      width: 58px;
+      height: 58px
+    }
+
+    .empty h2 {
+      font-size: 15px;
+      margin: 10px 0 4px
+    }
+
+    .empty p {
+      font-size: 11.5px
+    }
+
+    .empty .sp {
+      font-size: 12px
+    }
+
+    .status {
+      font-size: 11.5px
+    }
+
+    .btn {
+      height: 32px;
+      padding: 0 14px;
+      font-size: 12px;
+      border-radius: 8px;
+      gap: 6px
+    }
+
+    .btn-green {
+      height: 38px;
+      padding: 0 20px;
+      font-size: 13px
+    }
+
+    .btn-del {
+      height: 26px;
+      padding: 0 8px;
+      font-size: 11px;
+      border-radius: 7px
+    }
+
+    .btn-sm {
+      height: 26px;
+      padding: 0 8px;
+      font-size: 11px;
+      border-radius: 7px
+    }
+
+    .row {
+      gap: 10px
+    }
+
+    .grid2 {
+      gap: 12px
+    }
+
+    .item {
+      padding: 8px 10px;
+      border-radius: 8px
+    }
+
+    .badge {
+      padding: 2px 7px;
+      font-size: 10px;
+      border-radius: 5px
+    }
+
+    .sublist {
+      font-size: 11px;
+      padding-left: 12px;
+      margin-top: 4px
+    }
+
+    .chk-list {
+      padding: 6px;
+      gap: 5px;
+      border-radius: 8px
+    }
+
+    .chk-item {
+      font-size: 11.5px
+    }
+
+    .chk-item input {
+      width: 14px;
+      height: 14px
+    }
+
+    .field {
+      gap: 4px
+    }
+
+    .field label {
+      font-size: 11.5px
+    }
+
+    .cal {
+      width: 236px;
+      padding: 8px;
+      border-radius: 11px
+    }
+
+    .cal-head {
+      margin-bottom: 4px
+    }
+
+    .cal-head b {
+      font-size: 12.5px
+    }
+
+    .cal-head button {
+      width: 26px;
+      height: 26px;
+      font-size: 16px
+    }
+
+    .cal-dow span {
+      font-size: 10px
+    }
+
+    .cd {
+      height: 29px;
+      font-size: 11.5px
+    }
+
+    .cd span {
+      width: 26px;
+      height: 26px;
+      margin: 1.5px auto
+    }
+
+    .cd.sel::before {
+      top: 1.5px;
+      bottom: 1.5px
+    }
+
+    .cal-quick {
+      gap: 5px;
+      margin-top: 6px
+    }
+
+    #in-tpl-list {
+      min-height: 90px
+    }
+
+    #in-selected {
+      font-size: 11.5px !important
+    }
+
+    #tab-input .sub[style] {
+      font-size: 10.5px !important
+    }
+
+    #tab-input b[style] {
+      font-size: 11.5px !important
+    }
+
+    #toast {
+      right: 16px;
+      bottom: 16px;
+      max-width: 320px;
+      padding: 9px 13px;
+      border-radius: 10px;
+      font-size: 12px
+    }
+
+    #drift {
+      height: 20px
+    }
+
+    /* --- Input Harian: manfaatkan ruang kosong --- */
+    .in-lower {
+      flex: none;
+      align-items: stretch;
+      gap: 16px
+    }
+
+    .in-side {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px
+    }
+
+    .sel-box {
+      padding: 7px 10px;
+      border: 1px dashed var(--line);
+      border-radius: 8px;
+      background: var(--sub);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1.35
+    }
+
+    .chips {
+      flex: 1;
+      min-height: 42px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      overflow: auto;
+      align-content: flex-start;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 7px;
+      background: var(--sub)
+    }
+
+    .hint {
+      font-size: 10.5px;
+      line-height: 1.4
+    }
+
+    .in-side .btn {
+      width: 100%
+    }
+
+    .in-side b {
+      font-size: 11.5px
+    }
+
+    .cal-quick {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px
+    }
+
+    .cal-quick .btn {
+      padding: 0 2px;
+      font-size: 11px
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      * {
+        animation: none !important;
+        transition: none !important
+      }
+    }
+  </style>
+<style id="tema-keraton">
+/* Tema "Malam Keraton": nila, emas prada, pirus */
+body:not(.xmas) .candy{display:block}
+:root{color-scheme:dark;--bg:#070A1F;--card:rgba(22,27,66,.72);--sub:rgba(255,255,255,.055);--line:rgba(240,196,108,.2);--ink:#F7F1E3;--muted:#A9AFD6;--gold:#F0C46C;--gold-ink:#1C1204;--pine:#14B8A6;--rose:#FF7A8A;--amber:#FFA94D;--foil:linear-gradient(110deg,#B9842F,#F6D98E 35%,#FFF6D5 50%,#E9B954 68%,#A8742A)}
+body{background:radial-gradient(900px 560px at 88% -12%,#3A2A8C80,transparent 70%),radial-gradient(700px 520px at 30% 115%,#0E7C7760,transparent 70%),var(--bg)}
+.candy{height:2px;background:var(--foil);background-size:200% 100%;animation:kilau 6s linear infinite}
+@keyframes kilau{to{background-position:200% 0}}
+body:not(.xmas) aside{padding-top:28px;color:var(--ink);background:linear-gradient(180deg,#12164099,#070920f2),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' fill='none' stroke='%23f0c46c' stroke-opacity='.17'%3E%3Cellipse cx='11' cy='11' rx='14' ry='7' transform='rotate(45 11 11)'/%3E%3Cellipse cx='33' cy='11' rx='14' ry='7' transform='rotate(-45 33 11)'/%3E%3Cellipse cx='11' cy='33' rx='14' ry='7' transform='rotate(-45 11 33)'/%3E%3Cellipse cx='33' cy='33' rx='14' ry='7' transform='rotate(45 33 33)'/%3E%3C/svg%3E") #0B0E2C;border-right:1px solid var(--line)}
+body:not(.xmas) .brand b{font:700 18px Georgia,"Times New Roman",serif;background:var(--foil);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;animation:kilau 6s linear infinite}
+.brand small{color:var(--muted)}
+body:not(.xmas) .pill{background:var(--foil);box-shadow:0 0 26px #F0C46C66,inset 0 1px 0 #fff9}
+nav button{display:flex;align-items:center;gap:8px}
+nav button::before{content:"";width:15px;height:15px;flex:none;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+[data-tab=tab-dash]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z'/%3E%3C/svg%3E")}
+[data-tab=tab-input]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 17v4h4L19 9l-4-4zM17 3l4 4 1-1-4-4z'/%3E%3C/svg%3E")}
+[data-tab=tab-tpl]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2 2 7l10 5 10-5zM2 12l10 5 10-5v3l-10 5-10-5z'/%3E%3C/svg%3E")}
+[data-tab=tab-sett]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 5h9v-2h4v2h5v3h-5v2h-4V8H3zM3 16h4v-2h4v2h10v3H11v2H7v-2H3z'/%3E%3C/svg%3E")}
+.gunungan{margin:auto auto 6px;width:92px;flex:none;filter:drop-shadow(0 0 14px #F0C46C77);animation:napas 5s ease-in-out infinite}
+@keyframes napas{50%{filter:drop-shadow(0 0 28px #F0C46Ccc)}}
+@media (max-height:560px){.gunungan{display:none}}
+h1{font:700 21px Georgia,"Times New Roman",serif;background:linear-gradient(90deg,#FFF8E6 30%,#F0C46C);-webkit-background-clip:text;background-clip:text;color:transparent;width:max-content;max-width:100%}
+.tab.on{animation:masuk .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes masuk{from{opacity:0;transform:translateY(12px) scale(.99)}}
+.card{background:radial-gradient(420px circle at var(--mx,50%) var(--my,-40%),#F0C46C1c,transparent 65%),var(--card);box-shadow:0 18px 40px #0007,inset 0 1px 0 #ffffff14}
+input[type=text],input[type=password],input[type=date],input[type=number]{background:#090C26;color:var(--ink)}
+input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #F0C46C33,0 0 18px #F0C46C40}
+input[type=checkbox]{accent-color:var(--gold)}
+.item{transition:transform .2s,border-color .2s,background .2s}
+.item:not(.sel):hover{transform:translateX(3px);border-color:var(--gold);background:#F0C46C14}
+.item.sel{background:var(--foil);box-shadow:0 0 20px #F0C46C55}
+.item.sel span,.item.sel .sublist{color:var(--gold-ink)!important}
+.btn{background:var(--foil);background-size:200% 100%;box-shadow:0 6px 18px #F0C46C40;transition:transform .15s,background-position .5s,box-shadow .2s}
+.btn:hover{background-position:100% 0;transform:translateY(-2px);box-shadow:0 10px 26px #F0C46C66;opacity:1}
+.btn-soft{background:var(--sub);color:var(--ink);box-shadow:none}
+.btn-green{background:linear-gradient(110deg,#0F9F92,#2DE2C5,#0EA5B7);background-size:200% 100%;color:#02201C;border-radius:19px;box-shadow:0 0 0 1px #7FFFE455,0 8px 30px #14B8A680}
+.btn-green:not(:disabled){animation:siap 2.6s ease-out infinite}
+@keyframes siap{0%{box-shadow:0 0 0 0 #2DE2C599,0 8px 30px #14B8A680}100%{box-shadow:0 0 0 16px #2DE2C500,0 8px 30px #14B8A680}}
+.btn-del{background:#FF4D6A22}
+.b-pending{background:#60A5FA26;color:#A9CBFF}.b-gagal{background:#FF4D6A26;color:var(--rose)}.b-sukses{background:#34D39926;color:#7EF0C0}
+.cd.sel span{box-shadow:0 0 12px #F0C46C99}
+.empty svg{filter:drop-shadow(0 0 10px var(--gold))}
+#toast{background:#141948;border-color:var(--gold);box-shadow:0 12px 34px #000a,0 0 22px #F0C46C33}
+::-webkit-scrollbar{width:8px}::-webkit-scrollbar-thumb{background:#F0C46C55;border-radius:8px}
+@media (prefers-reduced-motion:reduce){#kunang{display:none}}
+.sel-box{border-color:var(--gold)}
+.chips{background:#090C2699}
+</style>
+</head>
+
+<body>
+  <div class="candy"></div>
+
+  <aside>
+    <div class="garland" id="garland"></div>
+    <div class="brand"><b>Janaka Bot</b><small id="ver-label">Version 1.4.5</small></div>
+    <nav id="nav">
+      <div class="pill" id="pill"></div>
+      <button class="on" data-tab="tab-dash">Dashboard</button>
+      <button data-tab="tab-input">Input Harian</button>
+      <button data-tab="tab-tpl">Manajemen Kegiatan</button>
+      <button data-tab="tab-sett">Pengaturan</button>
+    </nav>
+<svg class="gunungan" viewBox="0 0 120 168" fill="none" stroke="#F0C46C" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+<path d="M60 3C68 32 112 62 112 104c0 22-14 32-24 36H32C18 136 8 126 8 104 8 62 52 32 60 3Z" fill="#F0C46C14" stroke-width="2.4"/>
+<path d="M60 14C68 40 102 68 102 104c0 17-10 26-18 30H36c-8-4-18-13-18-30C18 68 52 40 60 14Z" stroke-dasharray="1 5"/>
+<path d="M60 34v78M60 52c-6-10-16-6-13 0M60 52c6-10 16-6 13 0M60 70c-10-14-28-8-24 3 3 6 10 3 8-2M60 70c10-14 28-8 24 3-3 6-10 3-8-2M60 92c-12-16-36-9-31 5 4 8 14 4 10-3M60 92c12-16 36-9 31 5-4 8-14 4-10-3"/>
+<circle cx="60" cy="32" r="4" fill="#F0C46C"/>
+<path d="M38 140v-28l22-10 22 10v28M60 112v28M26 150h68M36 159h48"/></svg>
+
+
+    <svg style="display:none" class="tree" viewBox="0 0 124 160" aria-hidden="true" title="Klik aku!">
+      <defs>
+        <linearGradient id="tg" x1="0" x2="1">
+          <stop offset="0" stop-color="#2FA25F" />
+          <stop offset="1" stop-color="#0B4727" />
+        </linearGradient>
+      </defs>
+      <ellipse cx="62" cy="153" rx="54" ry="5" fill="#000" opacity=".25" />
+      <g class="star">
+        <polygon points="62,6 66,16 77,16 68,22 72,32 62,26 52,32 56,22 47,16 58,16" fill="#FCD34D" stroke="#F59E0B" />
+      </g>
+      <polygon points="62,24 90,72 34,72" fill="url(#tg)" />
+      <polygon points="62,50 100,108 24,108" fill="url(#tg)" />
+      <polygon points="62,82 112,142 12,142" fill="url(#tg)" />
+      <rect x="56" y="142" width="12" height="8" fill="#6B3E1E" />
+      <g fill="#fff" opacity=".92">
+        <path d="M34 72Q41 65 48 72Q55 65 62 72Q69 65 76 72Q83 65 90 72Z" />
+        <path d="M24 108Q33 100 42 108Q52 100 62 108Q72 100 82 108Q91 100 100 108Z" />
+        <path d="M12 142Q24 133 36 142Q49 133 62 142Q75 133 88 142Q100 133 112 142Z" />
+      </g>
+      <g>
+        <circle class="tw" cx="56" cy="46" r="2.6" fill="#EF4444" style="animation-delay:0s" />
+        <circle class="tw" cx="68" cy="60" r="2.6" fill="#FACC15" style="animation-delay:.5s" />
+        <circle class="tw" cx="50" cy="80" r="2.8" fill="#38BDF8" style="animation-delay:1s" />
+        <circle class="tw" cx="74" cy="92" r="2.8" fill="#F472B6" style="animation-delay:1.5s" />
+        <circle class="tw" cx="40" cy="116" r="3" fill="#FACC15" style="animation-delay:.3s" />
+        <circle class="tw" cx="62" cy="122" r="3" fill="#EF4444" style="animation-delay:.9s" />
+        <circle class="tw" cx="86" cy="124" r="3" fill="#38BDF8" style="animation-delay:1.3s" />
+        <circle class="tw" cx="28" cy="134" r="2.6" fill="#F472B6" style="animation-delay:.7s" />
+        <circle class="tw" cx="98" cy="134" r="2.6" fill="#FACC15" style="animation-delay:1.7s" />
+      </g>
+      <rect x="4" y="138" width="16" height="13" rx="1.5" fill="#B91C1C" />
+      <rect x="10.5" y="138" width="3" height="13" fill="#FCD34D" />
+      <rect x="104" y="141" width="15" height="10" rx="1.5" fill="#2563EB" />
+      <rect x="110" y="141" width="3" height="10" fill="#FCD34D" />
+    </svg>
+    <div class="banner">
+      <b>🎄 Selamat Natal 2026</b>
+      <span id="count" style="transition:opacity .35s ease"></span>
+      <button id="snow-toggle" type="button"
+        style="display:block;margin-top:8px;font-size:11px;color:#e8c15a;opacity:.9">❄ Salju: On</button>
+    </div>
+  </aside>
+
+  <main>
+    <div id="sky" aria-hidden="true"></div>
+    <div id="drift" aria-hidden="true"><svg viewBox="0 0 1200 34" preserveAspectRatio="none">
+        <path d="M0 34V20Q70 8 140 18T280 16T420 20T560 14T700 19T840 13T980 18T1120 14T1200 17V34Z"
+          fill="rgba(160,190,255,.45)" />
+        <path d="M0 34V24Q60 10 120 20T240 18T360 22T480 16T600 21T720 15T840 20T960 16T1080 21T1200 17V34Z"
+          fill="rgba(255,255,255,.93)" />
+      </svg></div>
+    <!-- TAB 1: DASHBOARD -->
+    <section id="tab-dash" class="tab on">
+      <div>
+        <h1>Dashboard Kinerja</h1>
+        <p class="sub">Pantau antrean input aktivitas harian dan jalankan otomatisasi secara instan.</p>
+      </div>
+      <div class="card" id="dash-list"></div>
+      <div class="foot">
+        <span class="status" id="dash-status"></span>
+        <button class="btn btn-green" id="go">▶ Jalankan Auto Input</button>
+      </div>
+    </section>
+
+    <!-- TAB 2: INPUT HARIAN -->
+    <section id="tab-input" class="tab">
+      <div>
+        <h1>Input Harian</h1>
+        <p class="sub">Pilih template kegiatan, tanggal, dan topik untuk dimasukkan ke antrean.</p>
+      </div>
+      <div class="card">
+        <div class="row">
+          <input type="text" id="in-search" placeholder="Ketik nama template kegiatan...">
+        </div>
+        <div class="list" id="in-tpl-list"></div>
+        <div class="row in-lower">
+          <div class="cal" id="cal">
+            <div class="cal-head">
+              <button type="button" id="cal-prev" aria-label="Bulan sebelumnya">‹</button>
+              <b id="cal-title"></b>
+              <button type="button" id="cal-next" aria-label="Bulan berikutnya">›</button>
+            </div>
+            <div class="cal-dow">
+              <span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span>
+            </div>
+            <div class="cal-grid" id="cal-grid" role="grid" aria-label="Pilih tanggal"></div>
+            <div class="cal-quick">
+              <button type="button" class="btn btn-soft btn-sm" data-q="today">Hari ini</button>
+              <button type="button" class="btn btn-soft btn-sm" data-q="week">Minggu</button>
+              <button type="button" class="btn btn-soft btn-sm" data-q="month">Bulan</button>
+              <button type="button" class="btn btn-soft btn-sm" data-q="clear">Reset</button>
+            </div>
+          </div>
+          <div class="in-side">
+            <div id="in-selected" class="sel-box">Template Terpilih: (Belum Ada)</div>
+            <div class="field"><label>Topik</label><input type="text" id="in-topic"
+                placeholder="Contoh: Rapat Evaluasi Mingguan"></div>
+            <label class="chk-item" style="align-items:center"><input type="checkbox" id="cal-skipwe" checked> Lewati
+              Sabtu &amp; Minggu saat memilih rentang</label>
+            <div class="row" style="justify-content:space-between"><b>Tanggal terpilih</b><span class="sub"
+                id="in-count"></span></div>
+            <div id="in-dates-chips" class="chips"></div>
+            <div class="sub hint">Klik atau seret untuk memilih rentang · Shift+klik menyambung dari klik terakhir ·
+              titik oranye = sudah ada di antrean</div>
+            <button class="btn" id="in-save">➕ Simpan ke Antrean</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: MANAJEMEN KEGIATAN -->
+    <section id="tab-tpl" class="tab">
+      <div>
+        <h1>Manajemen Kegiatan</h1>
+        <p class="sub">Kelola template kegiatan utama, durasi jam, dan daftar sub-aktivitas.</p>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <div class="row" style="justify-content:space-between">
+            <b>Daftar Template</b>
+            <button class="btn btn-soft btn-sm" id="tpl-dl">⬇ Download Default</button>
+          </div>
+          <div class="list" id="tpl-list"></div>
+        </div>
+        <div class="card">
+          <b id="tpl-form-title">Form Template Kegiatan</b>
+          <div class="field"><label>Kegiatan Utama</label><input type="text" id="tpl-keg"></div>
+          <div class="field"><label>Jumlah Jam</label><input type="number" step="0.5" id="tpl-jam"></div>
+          <div class="field"><label>Cari Sub-Aktivitas</label><input type="text" id="tpl-act-search"
+              placeholder="Cari sub-aktivitas..."></div>
+          <div class="chk-list" id="tpl-acts"></div>
+          <div class="foot">
+            <button class="btn btn-soft" id="tpl-cancel" style="display:none">Batal</button>
+            <button class="btn" id="tpl-save">Simpan Template</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: PENGATURAN -->
+    <section id="tab-sett" class="tab">
+      <div>
+        <h1>Pengaturan & Kredensial</h1>
+        <p class="sub">Atur akun e-Kinerja dan verifikasi status lisensi.</p>
+      </div>
+      <div class="card" style="flex:none">
+        <div class="field"><label>URL Bukti Dukung</label><input type="text" id="set-url"
+            placeholder="https://drive.google.com/..."></div>
+        <div class="field"><label>Username (NIP)</label><input type="text" id="set-user"
+            placeholder="Nomor Induk Pegawai"></div>
+        <div class="field"><label>Password</label><input type="password" id="set-pass" placeholder="Kata sandi akun">
+        </div>
+        <div class="foot"><span></span><button class="btn" id="set-save">Simpan Pengaturan</button></div>
+      </div>
+      <div class="card" style="flex:none">
+        <div class="row" style="justify-content:space-between">
+          <div><b>Status Lisensi:</b> <span id="lic-status" style="margin-left:8px;color:var(--muted)">Belum
+              diverifikasi</span></div>
+          <button class="btn btn-soft" id="lic-check">🔍 Verifikasi Status Lisensi</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="santa" aria-hidden="true">
+    <div class="trail"></div>
+    <svg viewBox="0 0 220 80">
+      <path d="M34 68H120Q132 68 134 56" fill="none" stroke="#FCD34D" stroke-width="3" stroke-linecap="round" />
+      <path d="M60 62V68M105 62V68" stroke="#FCD34D" stroke-width="2.5" stroke-linecap="round" />
+      <path d="M40 40Q38 62 60 62H112Q124 62 126 46H116Q112 54 104 54H64Q54 54 52 40Z" fill="#DC2626" />
+      <circle cx="58" cy="40" r="9" fill="#8B5A2B" />
+      <circle cx="84" cy="38" r="10" fill="#B91C1C" />
+      <circle cx="84" cy="24" r="6" fill="#FDE2C6" />
+      <path d="M79 26Q84 37 89 26Z" fill="#fff" />
+      <path d="M78 22Q84 8 94 18L90 24Z" fill="#DC2626" />
+      <circle cx="94" cy="17" r="3" fill="#fff" />
+      <path d="M120 52Q140 50 162 46" fill="none" stroke="#FCD34D" stroke-width="1.5" />
+      <g stroke="#E7B98A" stroke-width="3" stroke-linecap="round" fill="none">
+        <path d="M165 50L160 63M170 51L173 65M186 51L194 60M191 50L199 58" />
+        <path d="M198 28L196 17M196 17L190 14M196 22L202 16" />
+      </g>
+      <ellipse cx="178" cy="44" rx="18" ry="8" fill="#C08457" />
+      <ellipse cx="200" cy="32" rx="7" ry="5" fill="#C08457" />
+      <circle cx="207" cy="33" r="2.6" fill="#EF4444">
+        <animate attributeName="opacity" values="1;.4;1" dur="1s" repeatCount="indefinite" />
+      </circle>
+    </svg>
+  </div>
+  <div id="toast"></div>
+  <canvas id="fx"></canvas>
+
+  <script>
+    const $ = s => document.querySelector(s);
+    let STATE = { queue: [], templates: [], activities: [], settings: {} };
+    let SELECTED_TPL_ID = null;
+    let SELECTED_DATES = new Set();
+    let EDIT_TPL_ID = null;
+    let CHECKED_ACTS = new Set();
+
+    const DAYS_SHORT = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
+    function labelTanggal(iso) {
+      const d = new Date(iso + "T00:00:00");
+      return isNaN(d) ? iso : `${DAYS_SHORT[d.getDay()]}, ${iso}`;
+    }
+
+    function toast(msg) {
+      const el = $("#toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { el.style.display = "none"; }, 4500);
+    }
+
+    /* Navigasi Tab */
+    const btns = [...document.querySelectorAll("#nav button")];
+    const tabs = [...document.querySelectorAll(".tab")];
+    const move = i => $("#pill").style.transform = `translateY(${i * 46}px)`;
+    btns.forEach((b, i) => b.onclick = async () => {
+      btns.forEach(x => x.classList.remove("on"));
+      tabs.forEach(t => t.classList.remove("on"));
+      b.classList.add("on");
+      document.getElementById(b.dataset.tab).classList.add("on");
+      move(i);
+      if (b.dataset.tab === "tab-dash" && window.pywebview) {
+        STATE.queue = await pywebview.api.get_pending_logs();
+        renderDash();
+      }
+    });
+    move(0);
+
+    function emptyIcon() {
+      if (!document.body.classList.contains("xmas"))
+        return `<svg viewBox="0 0 24 24"><path d="M4 13l2-8h12l2 8v6H4z"/><path d="M4 13h5l1 2h4l1-2h5"/><path d="M12 3v6M9.5 6.5L12 9l2.5-2.5"/></svg>`;
+      return `<span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><rect x="4.5" y="12" width="15" height="9" rx="1"/><path d="M12 8v13"/><path d="M12 8C9 8 7.5 6.5 7.5 5.2 7.5 3.8 9.5 3.6 10.7 4.8 11.6 5.7 12 8 12 8z"/><path d="M12 8c3 0 4.5-1.5 4.5-2.8 0-1.4-2-1.6-3.2-.4C12.4 5.7 12 8 12 8z"/></svg>
+    <i class="sp" style="left:-14px;top:6px;--d:2s">✦</i><i class="sp" style="right:-16px;top:14px;--d:2.7s">✧</i><i class="sp" style="left:8px;top:-12px;--d:3.2s;font-size:11px">✦</i><i class="sp" style="right:2px;bottom:-4px;--d:2.3s;font-size:12px">✧</i></span>`;
+    }
+
+    /* Render Dashboard */
+    function renderDash() {
+      calPaint();
+      const box = $("#dash-list");
+      if (!STATE.queue.length) {
+        box.innerHTML = `<div class="empty">${emptyIcon()}<h2>Belum Ada Antrean Kinerja</h2><p>Tambahkan kegiatan baru melalui tab ‘Input Harian’ untuk memulai otomatisasi.</p></div>`;
+        return;
+      }
+      box.innerHTML = `<div class="list">${STATE.queue.map(l => {
+        const cls = l.status.toLowerCase().includes("gagal") ? "b-gagal" : l.status.toLowerCase().includes("pending") ? "b-pending" : "b-sukses";
+        const subs = (l.sub_activities || []).map(a => `<div>▸ ${a}</div>`).join("");
+        return `<div class="item" style="flex-direction:column;align-items:stretch">
+      <div class="row" style="justify-content:space-between">
+        <div><b>${l.template_name}</b> <span style="color:var(--amber);font-weight:700;margin-left:8px">${l.duration_hours} Jam</span><div style="font-size:11px;color:var(--muted)">${labelTanggal(l.log_date)} • ${l.variant_topic}</div></div>
+        <div class="row"><span class="badge ${cls}">${l.status}</span><button class="btn-del" onclick="delLog(${l.log_id})">Hapus</button></div>
+      </div>
+      <div class="sublist">${subs}</div>
+    </div>`;
+      }).join("")}</div>`;
+    }
+    window.delLog = async (id) => {
+      STATE.queue = await pywebview.api.delete_log(id);
+      renderDash();
+    };
+
+    /* Render Input Harian */
+    function renderInputTemplates(filter = "") {
+      const q = filter.toLowerCase();
+      const list = STATE.templates.filter(t => t.template_name.toLowerCase().includes(q));
+      $("#in-tpl-list").innerHTML = list.length ? list.map(t =>
+        `<button class="item ${t.id === SELECTED_TPL_ID ? "sel" : ""}" onclick="pickInputTpl(${t.id}, '${t.template_name.replace(/'/g, "\\'")}')">
+      <span>📌 ${t.template_name}</span><b>${t.duration_hours} Jam</b>
+    </button>`
+      ).join("") : `<div style="padding:14px;color:var(--muted)">Tidak ada template yang cocok.</div>`;
+    }
+    window.pickInputTpl = (id, name) => {
+      SELECTED_TPL_ID = id;
+      $("#in-selected").textContent = "Template Terpilih: " + name;
+      renderInputTemplates($("#in-search").value);
+    };
+    const pad = n => String(n).padStart(2, "0");
+    const isoOf = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    const fromIso = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+    const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+    const isWE = d => d.getDay() === 0 || d.getDay() === 6;
+    const MONTHS = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+    let CAL = { y: new Date().getFullYear(), m: new Date().getMonth() }, DRAG = null, LAST = null;
+    const skipWE = () => $("#cal-skipwe").checked;
+
+    function renderDateChips() {
+      const sorted = [...SELECTED_DATES].sort();
+      $("#in-count").textContent = sorted.length ? `${sorted.length} hari dipilih` : "";
+      $("#in-dates-chips").innerHTML = sorted.length
+        ? sorted.map(d => { const o = fromIso(d); return `<span class="badge b-pending" style="display:inline-flex;align-items:center;gap:6px;text-transform:none">${DAYS_SHORT[o.getDay()]}, ${o.getDate()}/${o.getMonth() + 1} <button type="button" onclick="removeDate('${d}')" style="font-weight:700" aria-label="Hapus ${d}">×</button></span>`; }).join("")
+        : `<span style="font-size:12px;color:var(--muted)">Belum ada tanggal dipilih</span>`;
+      calPaint();
+    }
+    window.removeDate = d => { SELECTED_DATES.delete(d); renderDateChips(); };
+
+    function calBuild(dir) {
+      const first = new Date(CAL.y, CAL.m, 1);
+      const start = addDays(first, -((first.getDay() + 6) % 7));
+      let h = "";
+      for (let i = 0; i < 42; i++) {
+        const d = addDays(start, i);
+        const tab = d.getDate() === 1 && d.getMonth() === CAL.m ? 0 : -1;
+        h += `<button type="button" class="cd" role="gridcell" data-d="${isoOf(d)}" tabindex="${tab}"><span>${d.getDate()}</span></button>`;
+      }
+      const g = $("#cal-grid");
+      g.innerHTML = h;
+      $("#cal-title").textContent = `${MONTHS[CAL.m]} ${CAL.y}`;
+      if (dir) { g.classList.remove("go-n", "go-p"); void g.offsetWidth; g.classList.add(dir > 0 ? "go-n" : "go-p"); }
+      calPaint();
+    }
+    function calPaint() {
+      const cells = [...document.querySelectorAll("#cal-grid .cd")];
+      if (!cells.length) return;
+      const today = isoOf(new Date()), queued = new Set((STATE.queue || []).map(l => l.log_date));
+      cells.forEach((el, i) => {
+        const iso = el.dataset.d, d = fromIso(iso), sel = SELECTED_DATES.has(iso), col = i % 7;
+        el.classList.toggle("out", d.getMonth() !== CAL.m);
+        el.classList.toggle("we", isWE(d));
+        el.classList.toggle("today", iso === today);
+        el.classList.toggle("q", queued.has(iso));
+        el.classList.toggle("sel", sel);
+        el.classList.toggle("cl", sel && col > 0 && SELECTED_DATES.has(cells[i - 1].dataset.d));
+        el.classList.toggle("cr", sel && col < 6 && SELECTED_DATES.has(cells[i + 1].dataset.d));
+        el.setAttribute("aria-selected", sel);
+      });
+    }
+    function calMove(n) { const d = new Date(CAL.y, CAL.m + n, 1); CAL = { y: d.getFullYear(), m: d.getMonth() }; calBuild(n); }
+    function calRange(a, b) {
+      let s = fromIso(a), e = fromIso(b); if (s > e) [s, e] = [e, s];
+      const out = []; for (let d = s; d <= e; d = addDays(d, 1)) out.push(d); return out;
+    }
+    function calDragTo(iso) {
+      DRAG.last = iso;
+      const set = new Set(DRAG.base), days = calRange(DRAG.anchor, iso);
+      days.forEach(d => {
+        const k = isoOf(d);
+        if (days.length > 1 && k !== DRAG.anchor && skipWE() && isWE(d)) return;
+        DRAG.mode === "add" ? set.add(k) : set.delete(k);
+      });
+      SELECTED_DATES = set; calPaint();
+    }
+    const calGrid = $("#cal-grid");
+    calGrid.addEventListener("pointerdown", e => {
+      const c = e.target.closest(".cd"); if (!c || e.button !== 0) return;
+      const iso = c.dataset.d;
+      if (e.shiftKey && LAST) {
+        DRAG = { base: new Set(SELECTED_DATES), anchor: LAST, mode: "add" };
+        calDragTo(iso); DRAG = null; renderDateChips(); return;
+      }
+      DRAG = { base: new Set(SELECTED_DATES), anchor: iso, mode: SELECTED_DATES.has(iso) ? "remove" : "add" };
+      calDragTo(iso);
+    });
+    calGrid.addEventListener("pointerover", e => {
+      if (!DRAG) return;
+      const c = e.target.closest(".cd");
+      if (c && c.dataset.d !== DRAG.last) calDragTo(c.dataset.d);
+    });
+    addEventListener("pointerup", () => { if (!DRAG) return; LAST = DRAG.anchor; DRAG = null; renderDateChips(); });
+    calGrid.addEventListener("keydown", e => {
+      const c = e.target.closest(".cd"); if (!c) return;
+      const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key];
+      if (step) {
+        e.preventDefault();
+        const nd = addDays(fromIso(c.dataset.d), step);
+        if (nd.getMonth() !== CAL.m || nd.getFullYear() !== CAL.y) { CAL = { y: nd.getFullYear(), m: nd.getMonth() }; calBuild(step > 0 ? 1 : -1); }
+        const t = calGrid.querySelector(`[data-d="${isoOf(nd)}"]`); if (t) t.focus();
+      } else if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        const iso = c.dataset.d;
+        SELECTED_DATES.has(iso) ? SELECTED_DATES.delete(iso) : SELECTED_DATES.add(iso);
+        LAST = iso; renderDateChips();
+      }
+    });
+    $("#cal-prev").onclick = () => calMove(-1);
+    $("#cal-next").onclick = () => calMove(1);
+    document.querySelector(".cal-quick").addEventListener("click", e => {
+      const q = e.target.dataset.q; if (!q) return;
+      const now = new Date(), add = d => { if (!(skipWE() && isWE(d))) SELECTED_DATES.add(isoOf(d)); };
+      if (q === "clear") SELECTED_DATES.clear();
+      else if (q === "today") { SELECTED_DATES.add(isoOf(now)); CAL = { y: now.getFullYear(), m: now.getMonth() }; calBuild(); }
+      else if (q === "week") { const mon = addDays(now, -((now.getDay() + 6) % 7)); for (let i = 0; i < 7; i++) add(addDays(mon, i)); }
+      else if (q === "month") { const n = new Date(CAL.y, CAL.m + 1, 0).getDate(); for (let i = 1; i <= n; i++) add(new Date(CAL.y, CAL.m, i)); }
+      renderDateChips();
+    });
+    $("#in-search").addEventListener("input", e => renderInputTemplates(e.target.value));
+    $("#in-save").addEventListener("click", async () => {
+      const dates = [...SELECTED_DATES].sort();
+      const res = await pywebview.api.add_daily_log(SELECTED_TPL_ID, dates, $("#in-topic").value);
+      toast(res.message);
+      if (res.ok) {
+        $("#in-topic").value = "";
+        SELECTED_TPL_ID = null;
+        SELECTED_DATES.clear();
+        renderDateChips();
+        $("#in-selected").textContent = "Template Terpilih: (Belum Ada)";
+        renderInputTemplates($("#in-search").value);
+        STATE.queue = await pywebview.api.get_pending_logs();
+        renderDash();
+      }
+    });
+
+    /* Render Manajemen Kegiatan */
+    function renderTplList() {
+      $("#tpl-list").innerHTML = STATE.templates.length ? STATE.templates.map(t =>
+        `<div class="item">
+      <div><b>${t.template_name}</b> <span style="color:var(--amber);font-size:11px;font-weight:700;margin-left:6px">${t.duration_hours} Jam</span></div>
+      <div class="row" style="gap:4px">
+        <button class="btn btn-soft btn-sm" onclick="moveTpl(${t.id}, 'up')">▲</button>
+        <button class="btn btn-soft btn-sm" onclick="moveTpl(${t.id}, 'down')">▼</button>
+        <button class="btn btn-soft btn-sm" onclick="editTpl(${t.id})">Edit</button>
+        <button class="btn-del" onclick="delTpl(${t.id})">Hapus</button>
+      </div>
+    </div>`
+      ).join("") : `<div style="padding:14px;color:var(--muted)">Belum ada template tersimpan.</div>`;
+    }
+    function renderActChecks(filter = "") {
+      const q = filter.toLowerCase();
+      const ordered = [...STATE.activities].sort((a, b) => (CHECKED_ACTS.has(b) ? 1 : 0) - (CHECKED_ACTS.has(a) ? 1 : 0));
+      $("#tpl-acts").innerHTML = ordered.filter(a => a.toLowerCase().includes(q)).map(a =>
+        `<label class="chk-item"><input type="checkbox" ${CHECKED_ACTS.has(a) ? "checked" : ""} onchange="toggleAct(this, '${a.replace(/'/g, "\\'")}')"><span>${a}</span></label>`
+      ).join("");
+    }
+    window.toggleAct = (el, act) => { if (el.checked) CHECKED_ACTS.add(act); else CHECKED_ACTS.delete(act); };
+    window.editTpl = (id) => {
+      const t = STATE.templates.find(x => x.id === id);
+      if (!t) return;
+      EDIT_TPL_ID = id;
+      $("#tpl-keg").value = t.main_activity;
+      $("#tpl-jam").value = t.duration_hours;
+      CHECKED_ACTS = new Set(t.sub_activities || []);
+      $("#tpl-save").textContent = "Update Template";
+      $("#tpl-cancel").style.display = "inline-flex";
+      renderActChecks($("#tpl-act-search").value);
+    };
+    window.delTpl = async (id) => {
+      STATE.templates = await pywebview.api.delete_template(id);
+      renderTplList(); renderInputTemplates($("#in-search").value);
+      toast("Template berhasil dihapus.");
+    };
+    window.moveTpl = async (id, dir) => {
+      STATE.templates = dir === "up" ? await pywebview.api.move_template_up(id) : await pywebview.api.move_template_down(id);
+      renderTplList();
+    };
+    $("#tpl-act-search").addEventListener("input", e => renderActChecks(e.target.value));
+    $("#tpl-cancel").addEventListener("click", () => {
+      EDIT_TPL_ID = null; $("#tpl-keg").value = ""; $("#tpl-jam").value = ""; CHECKED_ACTS.clear();
+      $("#tpl-save").textContent = "Simpan Template"; $("#tpl-cancel").style.display = "none";
+      renderActChecks($("#tpl-act-search").value);
+    });
+    $("#tpl-save").addEventListener("click", async () => {
+      const res = await pywebview.api.save_template(EDIT_TPL_ID, $("#tpl-keg").value, $("#tpl-jam").value, [...CHECKED_ACTS]);
+      if (!res.ok) { toast(res.message); return; }
+      STATE.templates = res.templates;
+      $("#tpl-cancel").click();
+      renderTplList(); renderInputTemplates($("#in-search").value);
+      toast("Template berhasil disimpan.");
+    });
+    $("#tpl-dl").addEventListener("click", async () => {
+      toast("Mengunduh template default...");
+      const res = await pywebview.api.download_default_templates();
+      if (!res.ok) { toast(res.message); return; }
+      STATE.templates = res.templates;
+      renderTplList(); renderInputTemplates($("#in-search").value);
+      toast("Template default berhasil diterapkan.");
+    });
+
+    /* Pengaturan */
+    $("#set-save").addEventListener("click", async () => {
+      const res = await pywebview.api.save_settings($("#set-user").value, $("#set-pass").value, $("#set-url").value);
+      toast(res.message);
+    });
+    $("#lic-check").addEventListener("click", async () => {
+      $("#lic-status").textContent = "Memverifikasi lisensi...";
+      const res = await pywebview.api.check_license($("#set-user").value);
+      $("#lic-status").textContent = res.valid ? `✓ Aktif s.d ${res.aktif_sampai || "Selamanya"} (${res.nama})` : `✕ ${res.pesan}`;
+    });
+
+    /* Jembatan pywebview */
+    window.addEventListener("pywebviewready", async () => {
+      STATE = await pywebview.api.get_state();
+      document.body.classList.remove("xmas");
+      $("#ver-label").textContent = "Version " + STATE.version;
+      if (STATE.banner) {
+        $("#count").style.opacity = "0";
+        setTimeout(() => { $("#count").textContent = STATE.banner; $("#count").style.opacity = "1"; }, 80);
+        if (STATE.banner.includes("Selamat Hari Natal") && window._burstConfetti) window._burstConfetti();
+      }
+      const now = new Date(); CAL = { y: now.getFullYear(), m: now.getMonth() };
+      SELECTED_DATES.add(isoOf(now)); calBuild();
+      renderDateChips();
+      $("#set-url").value = STATE.settings.website_url || "";
+      $("#set-user").value = STATE.settings.username || "";
+      $("#set-pass").value = STATE.settings.password || "";
+      renderDash();
+      renderInputTemplates();
+      renderTplList();
+      renderActChecks();
+      document.body.classList.add("ready");
+    });
+
+    $("#go").addEventListener("click", async () => {
+      const res = await pywebview.api.start();
+      if (!res.ok) { toast(res.message); return; }
+      $("#go").disabled = true;
+      $("#dash-status").textContent = res.message;
+    });
+    window.onLog = (msg) => { $("#dash-status").textContent = msg; };
+    window.onDone = async () => {
+      $("#go").disabled = false;
+      $("#dash-status").textContent = "Otomasi selesai.";
+      if (window._burstConfetti && document.body.classList.contains("xmas")) window._burstConfetti();
+      STATE.queue = await pywebview.api.get_pending_logs();
+      renderDash();
+    };
+    window.onUpdateDownloading = (msg) => toast(msg);
+    window.onLicense = (res) => {
+      if (!res) return;
+      $("#lic-status").textContent = res.valid
+        ? `✓ Aktif s.d ${res.aktif_sampai || "Selamanya"} (${res.nama})`
+        : `✕ ${res.pesan}`;
+      if (!res.valid) toast(res.pesan);
+    };
+    window.onUpdate = (info) => {
+      const ver = info && info.version ? `v${info.version} ` : "";
+      toast(`Update ${ver}sudah diunduh. Akan diterapkan saat aplikasi dibuka kembali.`);
+    };
+
+    /* Garland Natal */
+    (function () {
+      const g = $("#garland"), w = 176, cols = ["#EF4444", "#FACC15", "#22C55E", "#38BDF8", "#F472B6"];
+      const y = x => 6 + 9 * Math.sin(Math.PI * ((x % 60) / 60));
+      let d = "M0 " + y(0); for (let x = 5; x <= w + 5; x += 5) d += " L" + x + " " + y(x);
+      g.innerHTML = `<svg viewBox="0 0 ${w} 28" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="#1B3A28" stroke-width="2"/></svg>`;
+      let i = 0; for (let x = 12; x < w; x += 26, i++) {
+        const b = document.createElement("i"); b.className = "bulb";
+        b.style.cssText = `left:${x - 4}px;top:${y(x) + 3}px;--c:${cols[i % 5]};animation-delay:${((i * 37) % 18) / 10}s`; g.appendChild(b);
+      }
+    })();
+
+    /* Salju & konfeti: canvas HiDPI, delta-time, sprite lembut, angin */
+    (function () {
+      const c = $("#fx"), x = c.getContext("2d"), btn = $("#snow-toggle");
+      const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let snowOn = !reduced && localStorage.getItem("janaka_snow") !== "off";
+      const syncBtn = () => { if (btn) btn.textContent = snowOn ? "❄ Salju: On" : "❄ Salju: Off"; };
+      syncBtn();
+      if (btn) btn.addEventListener("click", () => { snowOn = !snowOn; localStorage.setItem("janaka_snow", snowOn ? "on" : "off"); syncBtn(); });
+
+      const DPR = Math.min(window.devicePixelRatio || 1, 2);
+      let W = 0, H = 0, fl = [], sp = [], dirty = false, last = 0, mx = -999, my = -999;
+      addEventListener("mousemove", e => { mx = e.clientX; my = e.clientY; });
+      document.addEventListener("mouseleave", () => { mx = my = -999; });
+
+      function sprite(soft) {
+        const s = 64, o = document.createElement("canvas"); o.width = o.height = s;
+        const g = o.getContext("2d"), r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+        r.addColorStop(0, "rgba(255,255,255,1)"); r.addColorStop(soft, "rgba(255,255,255,.88)"); r.addColorStop(Math.min(soft + .22, .96), "rgba(160,190,255,.28)"); r.addColorStop(1, "rgba(255,255,255,0)");
+        g.fillStyle = r; g.fillRect(0, 0, s, s); return o;
+      }
+      const SPR = [sprite(.7), sprite(.5), sprite(.22)];            // jauh tajam -> dekat berbokeh
+      const LAYERS = [[.62, 4, 7, 22, 40, .8, 0, .3], [.32, 7, 11, 40, 70, .7, 1, .6], [.06, 12, 20, 75, 115, .4, 2, 1]]; // porsi,d0,d1,v0,v1,alpha,sprite,angin
+
+      function initFlakes() {
+        const total = Math.max(24, Math.min(80, Math.floor(W * H / 16000)));
+        fl = [];
+        LAYERS.forEach(([p, d0, d1, v0, v1, a, l, z]) => {
+          for (let i = 0, n = Math.round(total * p); i < n; i++)
+            fl.push({ x: Math.random() * W, y: Math.random() * H, d: d0 + Math.random() * (d1 - d0), v: v0 + Math.random() * (v1 - v0), a, l, z, p: Math.random() * 6.28, s: .6 + Math.random() * .8 });
+        });
+      }
+      function size() {
+        const ow = W; W = innerWidth; H = innerHeight;
+        c.width = W * DPR; c.height = H * DPR; c.style.width = W + "px"; c.style.height = H + "px";
+        x.setTransform(DPR, 0, 0, DPR, 0, 0);
+        if (!fl.length) initFlakes(); else if (ow) fl.forEach(f => f.x *= W / ow);
+      }
+      size(); addEventListener("resize", size);
+
+      window._burstConfetti = () => {
+        if (reduced) return;
+        const cols = ["#b3202a", "#1f5d3b", "#e8c15a", "#ffffff", "#38BDF8"];
+        for (let i = 0; i < 90; i++) {
+          const right = i % 2, a = (right ? -2 * Math.PI / 3 : -Math.PI / 3) + (Math.random() - .5) * .7, v = 520 + Math.random() * 520;
+          sp.push({ x: right ? W : 0, y: H * .92, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, c: cols[i % cols.length], w: 5 + Math.random() * 5, h: 3 + Math.random() * 3, r: Math.random() * 6.28, vr: (Math.random() - .5) * 14 });
+        }
+      };
+      const tree = document.querySelector(".tree");
+      if (tree) tree.addEventListener("click", () => window._burstConfetti());
+
+      (function loop(t) {
+        requestAnimationFrame(loop);
+        const dt = Math.min((t - last) / 1000, .05); last = t;
+        const snow = !document.hidden && snowOn && document.body.classList.contains("xmas");
+        if (!snow && !sp.length) { if (dirty) { x.clearRect(0, 0, W, H); dirty = false; } return; }
+        x.clearRect(0, 0, W, H); dirty = true;
+        if (snow) {
+          const wind = Math.sin(t / 4000) * 18 + Math.sin(t / 1300) * 6;
+          for (const f of fl) {
+            f.y += f.v * dt;
+            f.x += (wind + Math.sin(t / 1000 * f.s + f.p) * 14) * f.z * dt;
+            if (f.y > H + f.d) { f.y = -f.d; f.x = Math.random() * W; }
+            if (f.x > W + f.d) f.x = -f.d; else if (f.x < -f.d) f.x = W + f.d;
+            const ddx = f.x - mx, ddy = f.y - my, d2 = ddx * ddx + ddy * ddy;
+            if (d2 < 16900) { const dd = Math.sqrt(d2) + .01, k = (1 - dd / 130) * 380 * dt; f.x += ddx / dd * k; f.y += ddy / dd * k; }
+            x.globalAlpha = f.a;
+            x.drawImage(SPR[f.l], f.x - f.d / 2, f.y - f.d / 2, f.d, f.d);
+          }
+          x.globalAlpha = 1;
+        }
+        if (sp.length) {
+          sp = sp.filter(s => s.life > 0 && s.y < H + 20);
+          for (const s of sp) {
+            s.vx *= Math.pow(.25, dt); s.vy += 900 * dt;
+            s.x += s.vx * dt; s.y += s.vy * dt; s.r += s.vr * dt; s.life -= dt * .4;
+            x.save(); x.globalAlpha = Math.min(1, s.life * 2);
+            x.translate(s.x, s.y); x.rotate(s.r); x.fillStyle = s.c; x.fillRect(-s.w / 2, -s.h / 2, s.w, s.h); x.restore();
+          }
+        }
+      })(0);
+    })();
+
+    /* Langit malam: bintang berkelip */
+    (function () {
+      const sky = document.getElementById("sky"); if (!sky) return;
+      for (let i = 0; i < 70; i++) {
+        const s = document.createElement("i"); s.className = "st";
+        s.style.cssText = `left:${Math.random() * 100}%;top:${Math.random() * 92}%;--s:${(1 + Math.random() * 2.2).toFixed(1)}px;--d:${(2 + Math.random() * 4).toFixed(1)}s;animation-delay:-${(Math.random() * 5).toFixed(1)}s`;
+        sky.appendChild(s);
+      }
+    })();
+
+    /* Kereta Santa melintas berkala */
+    (function () {
+      const el = document.getElementById("santa"); if (!el) return;
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const fly = () => {
+        if (document.hidden || !document.body.classList.contains("xmas") || el.classList.contains("fly")) return;
+        el.classList.add("fly");
+      };
+      el.addEventListener("animationend", () => el.classList.remove("fly"));
+      setTimeout(fly, 6000);
+      setInterval(fly, 70000);
+    })();
+  </script>
+<canvas id="kunang" aria-hidden="true"></canvas>
+<script>
+(()=>{const c=document.getElementById("kunang"),x=c.getContext("2d");let W,H,burst=[];
+const size=()=>{W=c.width=innerWidth;H=c.height=innerHeight};size();addEventListener("resize",size);
+const f=Array.from({length:38},()=>({x:Math.random(),y:Math.random(),r:.6+Math.random()*1.6,p:Math.random()*6.3,v:.00015+Math.random()*.0005}));
+const dot=(a,b,r,o)=>{x.beginPath();x.arc(a,b,r*3.5,0,6.3);x.fillStyle=`rgba(240,196,108,${o*.14})`;x.fill();x.beginPath();x.arc(a,b,r,0,6.3);x.fillStyle=`rgba(255,232,170,${o})`;x.fill()};
+(function loop(t){x.clearRect(0,0,W,H);if(!document.hidden){
+for(const k of f){k.y-=k.v;if(k.y<0)k.y=1;dot(k.x*W+Math.sin(t/1400+k.p)*18,k.y*H,k.r,.25+.4*Math.abs(Math.sin(t/900+k.p)))}
+burst=burst.filter(b=>b.l>0);for(const b of burst){b.x+=b.dx;b.y+=b.dy;b.dy+=.09;b.l-=.018;dot(b.x,b.y,2.2,Math.max(b.l,0))}}
+requestAnimationFrame(loop)})(0);
+addEventListener("click",e=>{const b=e.target.closest("#go,#in-save,#tpl-save,#set-save");if(!b||!e.clientX)return;
+for(let i=0;i<34;i++){const a=Math.random()*6.3,s=1+Math.random()*4;burst.push({x:e.clientX,y:e.clientY,dx:Math.cos(a)*s,dy:Math.sin(a)*s-2,l:1})}});
+addEventListener("pointermove",e=>{const k=e.target.closest&&e.target.closest(".card");if(!k)return;const r=k.getBoundingClientRect();k.style.setProperty("--mx",e.clientX-r.left+"px");k.style.setProperty("--my",e.clientY-r.top+"px")});
+})();
+</script>
+</body>
+
+</html>
