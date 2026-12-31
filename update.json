@@ -1,14 +1,6 @@
 {
-<<<<<<< HEAD
   "version": "2.0.6",
   "manifest_url": "https://raw.githubusercontent.com/esanandaarifin/Janaka-Auto/refs/heads/main/Janaka%20Auto/manifest.json",
   "base_url": "https://raw.githubusercontent.com/esanandaarifin/Janaka-Auto/refs/heads/main/Janaka%20Auto",
   "download_url": "https://github.com/esanandaarifin/Janaka-Auto/releases/download/v2.0.5/Janaka.Auto.zip"
 }
-=======
-  "version": "2.0.5",
-  "manifest_url": "https://raw.githubusercontent.com/esanandaarifin/Janaka-Auto/refs/heads/main/Janaka%20Auto/manifest.json",
-  "base_url": "https://raw.githubusercontent.com/esanandaarifin/Janaka-Auto/refs/heads/main/Janaka%20Auto",
-  "download_url": "https://github.com/esanandaarifin/Janaka-Auto/releases/download/v2.0.5/Janaka.Auto.zip"
-}
->>>>>>> c2e360029a884f87f11536298ca7aa8542cce7f8
