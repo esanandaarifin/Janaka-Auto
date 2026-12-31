@@ -1,12 +1,12 @@
 {
-  "version": "2.0.5",
+  "version": "2.0.6",
   "files": {
     "Janaka Auto.exe": {
-      "sha256": "2759aea28c1399a86d2cf4c1849a2606c184ba090ea8a4f98e2bde2206acbe79",
+      "sha256": "2e7988938cfb592f7b720849d36ce01a275dead4a91879bb90ee878b4f1accae",
       "size": 8085624
     },
     "_internal/base_library.zip": {
-      "sha256": "41e1069fadaa7fbff0dd73ff9a860c40398a5b6ade5f994cc238f0c925c408d7",
+      "sha256": "6d98bd820b2fa62900cde955f941492eb59dbe4cf08e2e08f0210d3dedbaab5f",
       "size": 1425282
     },
     "_internal/libcrypto-3.dll": {
@@ -1254,16 +1254,16 @@
       "size": 1335
     },
     "_internal/ui/defaultui.html": {
-      "sha256": "387ee03b73c6608bb7dd8cb2f40e8ce89f96fabfdbe6355b7ded1fbac0743221",
-      "size": 67456
+      "sha256": "32880fb70787bea5ad032ad8261086ebeb0c469e887be15fabec2da2c5bba244",
+      "size": 67391
     },
     "_internal/ui/defaultuibar.html": {
       "sha256": "6e92af8782c3496dd393a185f35253464a654530796f758683cc066bc191814b",
       "size": 2335
     },
     "_internal/ui/newyearui.html": {
-      "sha256": "acdbec81a3aac15cf625b724c8bc4661046230f7360ea3b1d93f16469614ee61",
-      "size": 47538
+      "sha256": "3a77f6bcaa16aa3c96661343866aadb16c49234839fd10214569de29e972774d",
+      "size": 47473
     },
     "_internal/ui/newyearuibar.html": {
       "sha256": "dde85ef6bec1ce53a6397f21ebc2eeb130c9d63e237ded8ac0a5aa0bbb7a933d",

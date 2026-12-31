@@ -1220,12 +1220,11 @@ body.nofx #fw,body.nofx #intro{display:none}
 
     /* Render Manajemen Kegiatan */
     function renderTplList() {
-      $("#tpl-list").innerHTML = STATE.templates.length ? STATE.templates.map(t =>
+      $("#tpl-list").innerHTML = STATE.templates.length ? STATE.templates.map((t, idx) =>
         `<div class="item">
       <div><b>${t.template_name}</b> <span style="color:var(--amber);font-size:11px;font-weight:700;margin-left:6px">${t.duration_hours} Jam</span></div>
       <div class="row" style="gap:4px">
-        <button class="btn btn-soft btn-sm" onclick="moveTpl(${t.id}, 'up')">▲</button>
-        <button class="btn btn-soft btn-sm" onclick="moveTpl(${t.id}, 'down')">▼</button>
+        ${idx > 0 ? `<button class="btn btn-soft btn-sm" onclick="moveTpl(${t.id}, 'up')">▲</button>` : ""}
         <button class="btn btn-soft btn-sm" onclick="editTpl(${t.id})">Edit</button>
         <button class="btn-del" onclick="delTpl(${t.id})">Hapus</button>
       </div>
