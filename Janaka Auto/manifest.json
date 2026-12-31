@@ -2,11 +2,11 @@
   "version": "2.0.6",
   "files": {
     "Janaka Auto.exe": {
-      "sha256": "2e7988938cfb592f7b720849d36ce01a275dead4a91879bb90ee878b4f1accae",
+      "sha256": "068bb2a4af2e8399d1dc64fb35d8d9675590c16f6e8909943616492f5cf41d64",
       "size": 8085624
     },
     "_internal/base_library.zip": {
-      "sha256": "6d98bd820b2fa62900cde955f941492eb59dbe4cf08e2e08f0210d3dedbaab5f",
+      "sha256": "9948dbbc68e2906f65c27272f342091b83b94548073c426b7fa9490a374e2818",
       "size": 1425282
     },
     "_internal/libcrypto-3.dll": {
